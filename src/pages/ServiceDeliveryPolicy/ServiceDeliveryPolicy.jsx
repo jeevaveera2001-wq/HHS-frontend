@@ -160,7 +160,7 @@ function ServiceDeliveryPolicy() {
 
             <p>
               Hogenakkal Home Stays is an online accommodation-booking
-              platform operated by VeeraWebTech.
+              platform Hogenakkal Home Stays.
             </p>
 
             <p>
@@ -862,7 +862,7 @@ function ServiceDeliveryPolicy() {
                 </strong>
 
                 <small>
-                  Operated by VeeraWebTech
+                  Hogenakkal Home Stays
                 </small>
 
                 <a href="mailto:hogenakkalhomestays@gmail.com">

@@ -278,7 +278,7 @@ function StaffManagement() {
             ← Super Admin Dashboard
           </Link>
 
-          <span>VeeraWebTech Staff Control</span>
+          <span>Hogenakkal Home Stays Staff Control</span>
 
           <h1>Staff Management</h1>
 
@@ -588,7 +588,7 @@ function StaffManagement() {
           >
             <div className="staff-modal-header">
               <div>
-                <span>New VeeraWebTech Staff</span>
+                <span>New Hogenakkal Home Stays Staff</span>
                 <h2>Create staff account</h2>
               </div>
 
@@ -628,7 +628,7 @@ function StaffManagement() {
                   type="email"
                   value={formData.email}
                   onChange={handleFormChange}
-                  placeholder="staff@veerawebtech.com"
+                  placeholder="staff@hogenakkalhomestays.com"
                   required
                 />
               </div>

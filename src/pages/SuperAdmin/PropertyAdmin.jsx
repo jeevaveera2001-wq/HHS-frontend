@@ -594,7 +594,7 @@ function PropertyAdmin() {
         <header className="property-admin-header">
           <div>
             <span className="property-admin-eyebrow">
-              VeeraWebTech · HHS
+              Hogenakkal Home Stays · HHS
               Administration
             </span>
 

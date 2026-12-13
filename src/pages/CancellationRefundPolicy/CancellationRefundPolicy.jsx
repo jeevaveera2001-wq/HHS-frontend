@@ -962,7 +962,7 @@ function CancellationRefundPolicy() {
                 </strong>
 
                 <small>
-                  Operated by VeeraWebTech
+                  Hogenakkal Home Stays
                 </small>
 
                 <a href="mailto:hogenakkalhomestays@gmail.com">

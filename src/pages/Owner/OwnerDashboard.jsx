@@ -581,7 +581,7 @@ function OwnerDashboard() {
             </strong>
 
             <small>
-              VeeraWebTech
+              Hogenakkal Home Stays
             </small>
           </div>
         </Link>

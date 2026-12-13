@@ -756,7 +756,7 @@ function SuperAdminDashboard() {
             </strong>
 
             <small>
-              VeeraWebTech
+              Hogenakkal Home Stays
             </small>
           </div>
         </Link>
@@ -843,7 +843,7 @@ function SuperAdminDashboard() {
         <header className="admin-topbar">
           <div>
             <span>
-              VeeraWebTech Operations
+              HHS OPERATIONS
             </span>
 
             <h1>

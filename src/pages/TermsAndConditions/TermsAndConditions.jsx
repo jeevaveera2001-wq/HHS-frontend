@@ -168,7 +168,7 @@ function TermsAndConditions() {
             <p>
               These Terms and Conditions form a legally binding
               agreement between you and Hogenakkal Home Stays,
-              operated by VeeraWebTech.
+              Hogenakkal Home Stays.
             </p>
 
             <p>
@@ -799,7 +799,7 @@ function TermsAndConditions() {
                   Hogenakkal Home Stays
                 </strong>
                 <small>
-                  Operated by VeeraWebTech
+                  Hogenakkal Home Stays
                 </small>
               </div>
 

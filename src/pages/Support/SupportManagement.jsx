@@ -466,7 +466,7 @@ function SupportManagement() {
         <header className="support-management-header">
           <div>
             <span>
-              VEERAWEBTECH OPERATIONS
+              HHS OPERATIONS
             </span>
 
             <h1>Support Management</h1>

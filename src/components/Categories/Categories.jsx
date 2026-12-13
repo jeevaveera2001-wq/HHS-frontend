@@ -7,6 +7,7 @@ const BASE_CATEGORIES = [
   {
     title: "Luxury Homestays",
     matchTypes: ["homestay"],
+    queryType: "Homestay",
     image:
       "https://images.unsplash.com/photo-1601918774946-25832a4be0d6?w=900",
     category: "homestay",
@@ -15,6 +16,7 @@ const BASE_CATEGORIES = [
   {
     title: "Premium Resorts",
     matchTypes: ["resort"],
+    queryType: "Resort",
     image:
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900",
     category: "resort",
@@ -23,6 +25,7 @@ const BASE_CATEGORIES = [
   {
     title: "Hotels & Lodges",
     matchTypes: ["hotel", "guest house"],
+    queryType: "Hotel",
     image:
       "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=900",
     category: "hotel",
@@ -30,7 +33,8 @@ const BASE_CATEGORIES = [
   },
   {
     title: "River View Cottages",
-    matchTypes: ["villa", "cottage"],
+    matchTypes: ["cottage", "villa"],
+    queryType: "Cottage",
     image:
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",
     category: "cottage",
@@ -98,7 +102,7 @@ function Categories() {
               <Link
                 key={category.title}
                 to={`/explore?propertyType=${encodeURIComponent(
-                  category.matchTypes[0]
+                  category.queryType
                 )}`}
                 className="category-card"
                 onClick={handleCategoryClick}

@@ -57,10 +57,16 @@ function Explore() {
     ? requestedOfferCode
     : "";
 
+  const rawPropertyType = String(searchParams.get("propertyType") || "").trim();
+  const normalizedPropertyType =
+    PROPERTY_TYPES.find(
+      (type) => type.toLowerCase() === rawPropertyType.toLowerCase()
+    ) || rawPropertyType;
+
   // Initialize filters directly from the URL parameters passed by the SearchBar
   const initialFilters = {
     search: searchParams.get("search") || "",
-    propertyType: searchParams.get("propertyType") || "",
+    propertyType: normalizedPropertyType,
     priceRange: searchParams.get("priceRange") || "", 
     sort: searchParams.get("sort") || "newest",
     guests: searchParams.get("guests") || "",     // Hidden filter from SearchBar

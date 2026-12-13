@@ -851,7 +851,7 @@ function BookingReceipt() {
           </small>
 
           <small>
-            VeeraWebTech • HHS Booking
+            Hogenakkal Home Stays • HHS Booking
             Platform
           </small>
         </footer>

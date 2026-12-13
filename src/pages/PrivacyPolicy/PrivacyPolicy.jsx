@@ -221,12 +221,12 @@ function PrivacyPolicy() {
               This Privacy Policy applies to the Hogenakkal Home Stays
               website, customer and property-owner accounts, booking
               services, support services and administrative systems
-              operated by VeeraWebTech.
+              Hogenakkal Home Stays.
             </p>
 
             <p>
               In this policy, “HHS”, “we”, “our” and “us” refer to
-              Hogenakkal Home Stays and VeeraWebTech. “You” refers to
+              Hogenakkal Home Stays and Hogenakkal Home Stays. “You” refers to
               customers, guests, property owners, website visitors and
               other platform users.
             </p>
@@ -1211,7 +1211,7 @@ function PrivacyPolicy() {
                 </strong>
 
                 <small>
-                  Operated by VeeraWebTech
+                  Hogenakkal Home Stays
                 </small>
 
                 <a href="mailto:hogenakkalhomestays@gmail.com">
