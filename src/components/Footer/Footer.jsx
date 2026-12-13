@@ -349,10 +349,6 @@ function Footer() {
           reserved.
         </p>
 
-        <p className="footer-operator">
-          Operated by VeeraWebTech
-        </p>
-
         <nav
           className="footer-legal-links"
           aria-label="Legal information"
