@@ -9,8 +9,8 @@
   grid-template-columns:
     270px minmax(0, 1fr);
 
-  color: #102235;
-  background: #f4f8fb;
+  color: var(--hhs-text, #191C1E);
+  background: var(--hhs-bg, #F8F9FB);
 }
 
 .super-admin-page *,
@@ -40,8 +40,8 @@
   background:
     linear-gradient(
       180deg,
-      #071827,
-      #0b3443
+      #0E3566,
+      #092447
     );
 
   border-right: 1px solid
@@ -148,7 +148,7 @@
   color: #ffffff;
 
   background:
-    rgba(34, 211, 238, 0.13);
+    rgba(254, 147, 44, 0.18);
 
   transform: translateX(2px);
 }
@@ -273,27 +273,28 @@
 .admin-topbar
   > div:first-child
   > span {
-  color: #0891b2;
+  color: #D97707;
 
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1.2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
 .admin-topbar h1 {
   margin: 6px 0 0;
 
-  color: #071827;
+  color: #0E3566;
+  font-family: "Fraunces", Georgia, serif;
 
   font-size: clamp(
-    31px,
-    4vw,
-    46px
+    28px,
+    3.8vw,
+    42px
   );
 
-  line-height: 1.08;
-  letter-spacing: -1.4px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .admin-topbar p {
@@ -338,15 +339,15 @@
 }
 
 .admin-refresh-button {
-  color: #0e7490;
+  color: #0E3566;
   background: #ffffff;
 
-  border: 1px solid #cfe1e7;
+  border: 1px solid #C3C6D0;
 }
 
 .admin-refresh-button:hover:not(:disabled) {
-  background: #ecfeff;
-  border-color: #67e8f9;
+  background: #F1F5F9;
+  border-color: #0E3566;
 
   transform: translateY(-2px);
 }
@@ -358,23 +359,23 @@
 
 .admin-add-property {
   color: #ffffff;
-  background: #0891b2;
+  background: linear-gradient(135deg, #0E3566, #1D4E89);
 
-  border: 1px solid #0891b2;
+  border: 1px solid #0E3566;
 
   box-shadow:
     0 8px 18px
-    rgba(8, 145, 178, 0.2);
+    rgba(14, 53, 102, 0.22);
 }
 
 .admin-add-property:hover {
   color: #ffffff;
-  background: #0e7490;
-  border-color: #0e7490;
+  background: #D97707;
+  border-color: #D97707;
 
   box-shadow:
     0 11px 23px
-    rgba(8, 145, 178, 0.25);
+    rgba(217, 119, 7, 0.28);
 
   transform: translateY(-2px);
 }
@@ -445,12 +446,12 @@
 
   background: #ffffff;
 
-  border: 1px solid #dfe9ed;
-  border-radius: 15px;
+  border: 1px solid #C3C6D0;
+  border-radius: 16px;
 
   box-shadow:
-    0 8px 22px
-    rgba(15, 56, 70, 0.05);
+    0 4px 16px
+    rgba(14, 53, 102, 0.05);
 
   transition:
     border-color 0.2s ease,
@@ -459,11 +460,11 @@
 }
 
 .admin-stat-card:hover {
-  border-color: #b6e8ee;
+  border-color: #D97707;
 
   box-shadow:
-    0 13px 28px
-    rgba(15, 56, 70, 0.09);
+    0 10px 24px
+    rgba(14, 53, 102, 0.1);
 
   transform: translateY(-3px);
 }
@@ -519,7 +520,9 @@
 }
 
 .admin-stat-card strong {
-  color: #102d3b;
+  color: #0E3566;
+  font-family: "Red Hat Mono", monospace;
+  font-variant-numeric: tabular-nums;
 
   font-size: 23px;
   line-height: 1;
@@ -637,8 +640,8 @@
   color: inherit;
   background: #ffffff;
 
-  border: 1px solid #dfe9ed;
-  border-radius: 13px;
+  border: 1px solid #C3C6D0;
+  border-radius: 16px;
 
   text-decoration: none;
 
@@ -649,11 +652,11 @@
 }
 
 .admin-panel-card:hover {
-  border-color: #67e8f9;
+  border-color: #D97707;
 
   box-shadow:
     0 11px 24px
-    rgba(8, 145, 178, 0.09);
+    rgba(14, 53, 102, 0.09);
 
   transform: translateY(-3px);
 }
@@ -667,7 +670,7 @@
   display: grid;
   place-items: center;
 
-  background: #ecfeff;
+  background: #F1F5F9;
 
   border-radius: 11px;
 
@@ -681,7 +684,7 @@
 .admin-panel-card h3 {
   margin: 0;
 
-  color: #173745;
+  color: #0E3566;
 
   font-size: 13px;
 }
@@ -1065,9 +1068,13 @@
   .admin-stat-grid,
   .admin-panel-grid,
   .admin-secondary-stats,
-  .admin-booking-overview,
+  .admin-booking-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
   .admin-navigation {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .admin-recent-item {

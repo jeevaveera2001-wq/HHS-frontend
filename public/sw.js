@@ -1,5 +1,5 @@
 const CACHE_VERSION =
-  "hhs-static-v1";
+  "hhs-static-v2";
 
 const OFFLINE_PAGE =
   "/offline.html";

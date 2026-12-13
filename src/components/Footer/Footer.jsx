@@ -125,21 +125,23 @@ function Footer() {
     <footer className="footer">
       <div className="footer-container">
         <section className="footer-brand">
-          <BrandLogo
-            className="footer-brand-logo"
-            onClick={
-              handleNavigation
-            }
-          />
+          <div className="footer-brand-top">
+            <BrandLogo
+              className="footer-brand-logo"
+              onClick={
+                handleNavigation
+              }
+            />
 
-          <p>
-            Discover trusted homestays,
-            cottages and resorts near
-            Hogenakkal Falls. Book
-            peaceful stays with comfort,
-            confidence and secure
-            support.
-          </p>
+            <p>
+              Discover trusted homestays,
+              cottages and resorts near
+              Hogenakkal Falls. Book
+              peaceful stays with comfort,
+              confidence and secure
+              support.
+            </p>
+          </div>
 
           <div className="footer-social-icons">
             {socialLinks.map(
