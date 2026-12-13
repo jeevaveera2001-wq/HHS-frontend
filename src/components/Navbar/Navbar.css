@@ -377,17 +377,29 @@
 
 @media (max-width: 760px) {
   .navbar {
-    top: 8px;
-    width: calc(100% - 16px);
-    height: 50px;
-    padding: 4px 10px;
-    border-radius: 14px;
+    top: 10px;
+    width: calc(100% - 20px);
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    pointer-events: none;
+  }
+
+  .logo,
+  .nav-actions {
+    pointer-events: auto;
   }
 
   .logo {
-    height: 36px;
-    padding-right: 10px;
+    height: 40px;
+    padding: 4px;
     border-right: none;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(14, 53, 102, 0.16);
   }
 
   .logo img {
@@ -399,16 +411,34 @@
     display: none;
   }
 
-  .register-btn {
-    display: none;
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .login-btn,
+  .register-btn,
   .profile-btn {
-    min-height: 34px;
-    padding: 6px 14px;
+    min-height: 36px;
+    padding: 7px 14px;
     font-size: 12px;
     border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(14, 53, 102, 0.18);
+  }
+
+  .login-btn {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--hhs-primary, #0E3566);
+    border: 1px solid var(--hhs-outline, #C3C6D0);
+  }
+
+  .register-btn,
+  .profile-btn {
+    display: inline-flex;
+    align-items: center;
     background: var(--hhs-primary, #0E3566);
     color: #ffffff;
   }
