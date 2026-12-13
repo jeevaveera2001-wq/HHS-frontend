@@ -143,10 +143,22 @@
   width: 100%;
   background: transparent;
   border: none;
-  color: var(--hhs-text);
+  color: #191C1E;
   font-family: var(--hhs-font-body);
   font-size: 14px;
+  font-weight: 500;
   outline: none;
+  color-scheme: light;
+}
+
+.hero-search-field input::placeholder {
+  color: #43474F;
+  opacity: 1;
+}
+
+.hero-search-field select option {
+  background-color: #FFFFFF;
+  color: #191C1E;
 }
 
 .hero-search-btn {
