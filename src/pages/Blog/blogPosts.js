@@ -4,11 +4,15 @@ import metturDamImg from "../../assets/images/metturdam.jpg";
 
 const IMAGES = [
   hogenakkalFallsImg,
-  coracleImg,
-  metturDamImg,
   "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=900",
+  coracleImg,
   "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=900",
+  metturDamImg,
   "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900",
+  "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900",
+  "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=900",
+  "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900",
+  "https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=900",
 ];
 
 const BANGALORE_ONE_DAY_TOPICS = [
@@ -367,6 +371,48 @@ const CHENNAI_AND_STAYS_TOPICS = [
     content:
       "Read how a group of Bengaluru and Chennai friends traded screen fatigue for misty river mornings, coracle songs, and warm homestay hospitality.",
   },
+  {
+    id: "ota-hotels-near-falls",
+    tag: "Stays & Resorts",
+    title: "Best Hotels Near Hogenakkal Falls for Families & Groups",
+    content:
+      "Compare top-rated hotels near Hogenakkal Falls including TTDC Hotel Tamil Nadu, RV Residency, and verified family cottages with parking and easy check-in.",
+  },
+  {
+    id: "ota-budget-lodges-guide",
+    tag: "Stays & Resorts",
+    title: "Budget Hotels & Lodges in Hogenakkal Under ₹3,500",
+    content:
+      "Looking for clean budget stays in Hogenakkal and Wodapatti? Discover verified lodges like Sri Priya Lodge and Arupadaiyappan Cottage with transparent direct rates.",
+  },
+  {
+    id: "ota-couple-friendly-stays",
+    tag: "Stays & Resorts",
+    title: "Couple-Friendly River View Resorts & Cottages in Hogenakkal",
+    content:
+      "Safe, private, and peaceful couple-friendly stays near the Kaveri gorge—complete with verified ID check-in, scenic balconies, and local support.",
+  },
+  {
+    id: "ota-wodapatti-dharmapuri-stays",
+    tag: "Stays & Resorts",
+    title: "Wodapatti & Dharmapuri Stays Near Hogenakkal Waterfalls",
+    content:
+      "Explore quiet stays along the Wodapatti and Dharmapuri approach roads—ideal when main falls properties sell out on long weekends.",
+  },
+  {
+    id: "ota-resorts-comparison-guide",
+    tag: "Stays & Resorts",
+    title: "Hogenakkal Resorts Guide: CS Resort River Point vs Homestays",
+    content:
+      "Deciding between full-service river-point resorts and cozy local homestays? Compare amenities, group space, and direct booking perks.",
+  },
+  {
+    id: "ota-last-minute-booking-tips",
+    tag: "Experiences & Food",
+    title: "Weekend Hogenakkal Room Booking: Beat Sold-Out OTA Rates",
+    content:
+      "Skip inflated weekend OTA markups by booking verified Hogenakkal stays directly with instant confirmation and no surprise convenience fees.",
+  },
 ];
 
 export const BLOG_POSTS = [
@@ -378,7 +424,7 @@ export const BLOG_POSTS = [
   })),
   ...CHENNAI_AND_STAYS_TOPICS.map((post, index) => ({
     ...post,
-    image: IMAGES[(index + 2) % IMAGES.length],
+    image: IMAGES[(index + 3) % IMAGES.length],
     readTime: `${3 + (index % 3)} min read`,
   })),
 ];
