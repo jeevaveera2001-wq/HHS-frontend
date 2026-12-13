@@ -306,7 +306,7 @@ const CHENNAI_AND_STAYS_TOPICS = [
     tag: "Experiences & Food",
     title: "Coracle Boating & Crocodile Park: Complete Half-Day Plan",
     content:
-      "Ride a traditional bamboo Parisal coracle through the Kaveri gorge, cross the hanging bridge, and visit the Crocodile Rehabilitation Park.",
+      "Ride a traditional bamboo Parisal coracle through the Kaveri gorge (official Dharmapuri District rate: ₹1,500 per boat for up to 4 adults + 1 child, life jackets included), cross the hanging bridge, and visit the Crocodile Rehabilitation Park.",
   },
   {
     id: "exp-fish-fry-village-meals",
