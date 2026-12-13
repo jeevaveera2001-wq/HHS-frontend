@@ -1,0 +1,122 @@
+.packages-section {
+  padding: 64px 24px;
+  background: var(--hhs-surface-low, #F2F4F6);
+  border-top: 1px solid var(--hhs-outline, #C3C6D0);
+  border-bottom: 1px solid var(--hhs-outline, #C3C6D0);
+}
+
+.packages-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.packages-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+
+.packages-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: #FFDCC3;
+  color: #4D2600;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.packages-header h2 {
+  font-family: var(--hhs-font-display);
+  font-size: clamp(26px, 3.5vw, 38px);
+  color: var(--hhs-text, #191C1E);
+  margin-bottom: 10px;
+}
+
+.packages-header p {
+  color: var(--hhs-text-muted, #43474F);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.package-card {
+  background: #FFFFFF;
+  border: 1px solid var(--hhs-outline, #C3C6D0);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.package-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #FFDCC3;
+  color: #904D00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.package-card h3 {
+  font-family: var(--hhs-font-display);
+  font-size: 18px;
+  color: var(--hhs-text, #191C1E);
+}
+
+.package-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--hhs-text-muted, #43474F);
+}
+
+.packages-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.packages-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: var(--hhs-primary, #0E3566);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .packages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .packages-section {
+    padding: 44px 14px;
+  }
+
+  .package-card {
+    padding: 14px;
+  }
+
+  .package-card h3 {
+    font-size: 15px;
+  }
+}

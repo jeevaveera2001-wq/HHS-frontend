@@ -1,5 +1,6 @@
 import Hero from "../../components/Hero/Hero";
 import Categories from "../../components/Categories/Categories";
+import PackagesSection from "../../components/PackagesSection/PackagesSection";
 import PopularPlaces from "../../components/PopularPlaces/PopularPlaces";
 import FeaturedProperties from "../../components/FeaturedProperties/FeaturedProperties";
 import WhyChooseUs from "../../components/WhyChooseUs/WhyChooseUs";
@@ -12,6 +13,7 @@ function Home() {
     <>
       <Hero />
       <Categories />
+      <PackagesSection />
       <PopularPlaces />
       <FeaturedProperties />
       <Testimonials />
