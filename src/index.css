@@ -38,3 +38,20 @@ body {
 h1, h2, h3 {
   font-family: var(--hhs-font-display);
 }
+
+input,
+select,
+textarea {
+  color-scheme: light;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #191c1e;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-bottom: 64px;
+  }
+}

@@ -345,28 +345,9 @@ function Explore() {
                     </Link>
 
                     <div className="property-card-body">
-                      <div className="property-location">
-                        <span aria-hidden="true">⌖</span>{" "}
-                        {property.location?.city || "Hogenakkal"}
-                        {property.location?.district
-                          ? `, ${property.location.district}`
-                          : ""}
-                      </div>
-
                       <h3>
                         <Link to={propertyPath}>{property.title}</Link>
                       </h3>
-
-                      <div className="property-details">
-                        <span>Guests: {property.maxGuests}</span>
-                        <span>Bedrooms: {property.bedrooms}</span>
-                        <span>Bathrooms: {property.bathrooms}</span>
-                      </div>
-
-                      <div className="property-availability">
-                        {property.availableRooms} of {property.totalRooms}{" "}
-                        rooms available
-                      </div>
 
                       <div className="property-card-footer">
                         <div className="property-price">
@@ -380,13 +361,6 @@ function Explore() {
                             {formatPrice(property.pricePerNight)}
                           </strong>
                           <span>per night</span>
-                        </div>
-
-                        <div className="property-rating">
-                          <span aria-hidden="true">★</span>{" "}
-                          {formatRating(
-                            property.rating ?? property.averageRating
-                          )}
                         </div>
                       </div>
 

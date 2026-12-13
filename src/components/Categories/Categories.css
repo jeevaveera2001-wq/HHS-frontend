@@ -267,26 +267,27 @@
   }
 
   .categories-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .category-card {
-    min-height: 330px;
-    border-radius: 20px;
+    min-height: 210px;
+    border-radius: 16px;
   }
 
   .category-content {
-    padding: 24px;
+    padding: 14px;
     transform: translateY(0);
   }
 
   .category-content h3 {
-    font-size: 23px;
+    font-size: 16px;
   }
 
   .category-content p {
     opacity: 1;
+    font-size: 12px;
     transform: translateY(0);
   }
 }

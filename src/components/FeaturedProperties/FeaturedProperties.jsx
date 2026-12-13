@@ -494,18 +494,6 @@ function FeaturedProperties() {
                   </Link>
 
                   <div className="featured-card-content">
-                    <div className="featured-location">
-                      <FaMapMarkerAlt
-                        aria-hidden="true"
-                      />
-
-                      <span>
-                        {getPropertyLocation(
-                          property
-                        )}
-                      </span>
-                    </div>
-
                     <Link
                       className="featured-title-link"
                       to={`/property/${property._id}`}
@@ -514,40 +502,6 @@ function FeaturedProperties() {
                         {property.title}
                       </h3>
                     </Link>
-
-                    {property.description && (
-                      <p className="featured-description">
-                        {
-                          property.description
-                        }
-                      </p>
-                    )}
-
-                    <div className="featured-card-meta">
-                      <div className="featured-guests">
-                        <FaUsers
-                          aria-hidden="true"
-                        />
-
-                        <span>
-                          Up to{" "}
-                          {Number(
-                            property.maxGuests
-                          ) || 1}{" "}
-                          guests
-                        </span>
-                      </div>
-
-                      <div className="featured-rating">
-                        <FaStar
-                          aria-hidden="true"
-                        />
-
-                        <span>
-                          {rating}
-                        </span>
-                      </div>
-                    </div>
 
                     <div className="featured-card-footer">
                       <div className="featured-price">
@@ -567,7 +521,7 @@ function FeaturedProperties() {
                         className="featured-view-button"
                         to={`/property/${property._id}`}
                       >
-                        View Stay
+                        View Property
 
                         <FaArrowRight
                           aria-hidden="true"

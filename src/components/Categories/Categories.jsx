@@ -31,6 +31,15 @@ const categories = [
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",
     category: "villa",
   },
+  {
+    title: "Hogenakkal Packages",
+    count: "Exciting Updates Soon",
+    subtitle: "Food • Stay • Coracle • Crocodile Park & Online Tickets",
+    image:
+      "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=900",
+    category: "packages",
+    isPackage: true,
+  },
 ];
 
 function Categories() {
@@ -74,7 +83,11 @@ function Categories() {
               <div className="category-content">
                 <span>{category.count}</span>
                 <h3>{category.title}</h3>
-                <p>Explore stays →</p>
+                <p>
+                  {category.subtitle
+                    ? category.subtitle
+                    : "Explore stays →"}
+                </p>
               </div>
             </Link>
           ))}

@@ -7,11 +7,11 @@
   width: 100%;
   min-height: 92vh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   overflow: hidden;
   background: #0e3566;
-  padding: 112px 24px 64px;
+  padding: 112px 24px 36px;
 }
 
 .hero-video-bg {
@@ -229,11 +229,42 @@
 
 @media (max-width: 640px) {
   .hero {
-    min-height: 86vh;
-    padding: 92px 16px 40px;
+    min-height: 76vh;
+    padding: 84px 14px 24px;
+  }
+
+  .hero-search-card {
+    padding: 10px;
+    border-radius: 16px;
   }
 
   .hero-search-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .hero-search-field:not(:first-child) {
+    display: none;
+  }
+
+  .hero-search-field {
+    padding: 8px 12px;
+  }
+
+  .hero-search-btn {
+    grid-column: auto;
+    width: auto;
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .hero-quick-chips {
+    margin-top: 10px;
+    gap: 6px;
+  }
+
+  .hero-chip {
+    padding: 5px 10px;
+    font-size: 11px;
   }
 }

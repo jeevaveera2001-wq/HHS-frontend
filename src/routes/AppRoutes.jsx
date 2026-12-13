@@ -45,6 +45,10 @@ const About = lazy(() =>
   import("../pages/About/About")
 );
 
+const Blog = lazy(() =>
+  import("../pages/Blog/Blog")
+);
+
 const Contact = lazy(() =>
   import("../pages/Contact/Contact")
 );
@@ -504,6 +508,11 @@ function AppRoutes() {
           <Route
             path="/contact"
             element={<Contact />}
+          />
+
+          <Route
+            path="/blog"
+            element={<Blog />}
           />
 
           <Route

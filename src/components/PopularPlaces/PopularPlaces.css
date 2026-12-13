@@ -431,8 +431,8 @@
   }
 
   .places-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .place-card:last-child {
@@ -441,24 +441,25 @@
   }
 
   .place-image {
-    height: 280px;
+    height: 120px;
   }
 
   .place-content {
-    padding: 23px 21px 22px;
+    padding: 10px 8px;
   }
 
   .place-title-row {
     flex-direction: column;
-    gap: 10px;
+    gap: 4px;
   }
 
   .place-title-row h3 {
-    font-size: 23px;
+    font-size: 13px;
+    line-height: 1.25;
   }
 
   .place-content > p {
-    min-height: auto;
+    display: none;
   }
 }
 
