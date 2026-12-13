@@ -1,39 +1,71 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
+import { getProperties } from "../../services/propertyService";
 import "./Categories.css";
 
-const categories = [
+const BASE_CATEGORIES = [
   {
     title: "Luxury Homestays",
-    count: "120+ Properties",
+    matchTypes: ["homestay"],
     image:
       "https://images.unsplash.com/photo-1601918774946-25832a4be0d6?w=900",
     category: "homestay",
+    label: "Homestays",
   },
   {
     title: "Premium Resorts",
-    count: "50+ Resorts",
+    matchTypes: ["resort"],
     image:
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900",
     category: "resort",
+    label: "Resorts",
   },
   {
-    title: "Nature Camping",
-    count: "30+ Camps",
+    title: "Hotels & Lodges",
+    matchTypes: ["hotel", "guest house"],
     image:
       "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=900",
-    category: "camping",
+    category: "hotel",
+    label: "Hotels & Stays",
   },
   {
-    title: "River View Villas",
-    count: "80+ Stays",
+    title: "River View Cottages",
+    matchTypes: ["villa", "cottage"],
     image:
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",
-    category: "villa",
+    category: "cottage",
+    label: "Cottages & Villas",
   },
 ];
 
 function Categories() {
+  const [counts, setCounts] = useState({});
+
+  useEffect(() => {
+    let active = true;
+    getProperties({ limit: 100 })
+      .then((res) => {
+        if (!active) return;
+        const list =
+          res?.properties || res?.data?.properties || res?.data || [];
+        const nextCounts = {};
+        BASE_CATEGORIES.forEach((cat) => {
+          nextCounts[cat.category] = Array.isArray(list)
+            ? list.filter((p) =>
+                cat.matchTypes.includes(
+                  String(p?.propertyType || "").toLowerCase()
+                )
+              ).length
+            : 0;
+        });
+        setCounts(nextCounts);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handleCategoryClick = () => {
     window.scrollTo({
       top: 0,
@@ -55,29 +87,39 @@ function Categories() {
         </div>
 
         <div className="categories-grid">
-          {categories.map((category, index) => (
-            <Link
-              key={category.title}
-              to={`/explore?category=${category.category}`}
-              className="category-card"
-              onClick={handleCategoryClick}
-              aria-label={`Explore ${category.title}`}
-            >
-              <img
-                src={category.image}
-                alt={category.title}
-                loading="lazy"
-              />
+          {BASE_CATEGORIES.map((category) => {
+            const count = counts[category.category];
+            const countText =
+              typeof count === "number"
+                ? `${count} ${count === 1 ? "Property" : "Properties"}`
+                : category.label;
 
-              <div className="category-overlay" />
+            return (
+              <Link
+                key={category.title}
+                to={`/explore?propertyType=${encodeURIComponent(
+                  category.matchTypes[0]
+                )}`}
+                className="category-card"
+                onClick={handleCategoryClick}
+                aria-label={`Explore ${category.title}`}
+              >
+                <img
+                  src={category.image}
+                  alt={category.title}
+                  loading="lazy"
+                />
 
-              <div className="category-content">
-                <span>{category.count}</span>
-                <h3>{category.title}</h3>
-                <p>Explore stays →</p>
-              </div>
-            </Link>
-          ))}
+                <div className="category-overlay" />
+
+                <div className="category-content">
+                  <span>{countText}</span>
+                  <h3>{category.title}</h3>
+                  <p>Explore stays →</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
