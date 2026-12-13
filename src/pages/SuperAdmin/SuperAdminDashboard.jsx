@@ -21,6 +21,11 @@ import {
   getManagedReviews,
 } from "../../services/reviewService";
 
+import {
+  getAdminProperties,
+  updatePropertyFeaturedStatus,
+} from "../../services/propertyService";
+
 import "./SuperAdminDashboard.css";
 
 /* =====================================
@@ -239,6 +244,120 @@ const getErrorMessage = (
     fallbackMessage
   );
 };
+
+function SuperAdminFeaturedPanel() {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState("");
+
+  const loadFeatured = useCallback(async () => {
+    try {
+      setLoading(true);
+      const res = await getAdminProperties({ limit: 50, page: 1 });
+      const list = res?.properties || res?.data?.properties || [];
+      setItems(Array.isArray(list) ? list : []);
+    } catch {
+      setItems([]);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadFeatured();
+  }, [loadFeatured]);
+
+  const handleToggle = async (propertyId, approve, reject = false) => {
+    try {
+      setBusyId(propertyId);
+      const res = await updatePropertyFeaturedStatus(propertyId, approve, { reject });
+      toast.success(res?.message || "Featured status updated.");
+      await loadFeatured();
+    } catch (error) {
+      toast.error(getErrorMessage(error, "Unable to update featured status."));
+    } finally {
+      setBusyId("");
+    }
+  };
+
+  const featuredOrPending = items.filter(
+    (p) => p.featuredRequest?.status === "pending" || p.isFeatured
+  );
+
+  return (
+    <article className="admin-recent-card admin-featured-request-card">
+      <div className="admin-recent-heading">
+        <div>
+          <h2>★ Featured Properties &amp; ₹199/mo Requests</h2>
+          <p>Approve owner ₹199/month requests to showcase properties at the top</p>
+        </div>
+        <Link to="/super-admin/properties">Manage all</Link>
+      </div>
+
+      {loading ? (
+        <div className="admin-recent-empty">Loading featured properties...</div>
+      ) : featuredOrPending.length === 0 ? (
+        <div className="admin-recent-empty">
+          No pending featured requests or active featured properties yet.
+        </div>
+      ) : (
+        <div className="admin-recent-list">
+          {featuredOrPending.map((property) => {
+            const id = property._id || property.id;
+            const isPending = property.featuredRequest?.status === "pending";
+            return (
+              <div className="admin-recent-item" key={`sa-feat-${id}`}>
+                <div className="recent-avatar property">★</div>
+                <div>
+                  <strong>{property.title || "Property"}</strong>
+                  <span>
+                    {property.propertyType || "Stay"} · ₹
+                    {Number(property.pricePerNight || 0).toLocaleString("en-IN")}/night
+                    {isPending ? " · Requested ₹199/mo plan" : " · Featured Active"}
+                  </span>
+                </div>
+                <div className="admin-featured-actions">
+                  {isPending ? (
+                    <>
+                      <button
+                        type="button"
+                        className="admin-featured-approve-btn"
+                        disabled={busyId === id}
+                        onClick={() => handleToggle(id, true)}
+                      >
+                        {busyId === id ? "Saving..." : "Approve Featured"}
+                      </button>
+                      <button
+                        type="button"
+                        className="admin-featured-reject-btn"
+                        disabled={busyId === id}
+                        onClick={() => handleToggle(id, false, true)}
+                      >
+                        Reject
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <span className="recent-property-status approved">★ Featured</span>
+                      <button
+                        type="button"
+                        className="admin-featured-reject-btn"
+                        disabled={busyId === id}
+                        onClick={() => handleToggle(id, false)}
+                      >
+                        Remove
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </article>
+  );
+}
 
 /* =====================================
    Super Admin Dashboard
@@ -1263,6 +1382,10 @@ function SuperAdminDashboard() {
         {/* Recent activity */}
 
         <section className="admin-recent-grid">
+          {/* Featured Property Requests */}
+
+          <SuperAdminFeaturedPanel />
+
           {/* Owner requests */}
 
           <article className="admin-recent-card admin-owner-request-card">

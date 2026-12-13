@@ -261,12 +261,24 @@ export const rejectProperty = async (propertyId, reason, note = "") => {
 
 export const updatePropertyFeaturedStatus = async (
   propertyId,
-  isFeatured
+  isFeatured,
+  extra = {}
 ) => {
   return request(`/properties/admin/${propertyId}/featured`, {
     method: "PATCH",
     includeAuth: true,
-    body: { isFeatured },
+    body: { isFeatured, ...extra },
+  });
+};
+
+export const requestFeaturedSubscription = async (
+  propertyId,
+  note = ""
+) => {
+  return request(`/properties/${propertyId}/featured-request`, {
+    method: "POST",
+    includeAuth: true,
+    body: { note },
   });
 };
 

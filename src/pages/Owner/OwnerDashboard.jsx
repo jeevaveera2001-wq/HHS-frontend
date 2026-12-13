@@ -17,6 +17,7 @@ import useAuth from "../../hooks/useAuth";
 
 import {
   getMyProperties,
+  requestFeaturedSubscription,
 } from "../../services/propertyService";
 
 import {
@@ -370,6 +371,32 @@ function OwnerDashboard() {
   useEffect(() => {
     loadOwnerData(true);
   }, [loadOwnerData]);
+
+  const [featuredSubmittingId, setFeaturedSubmittingId] = useState("");
+
+  const handleRequestFeatured = async (propertyId) => {
+    try {
+      setFeaturedSubmittingId(propertyId);
+      const response = await requestFeaturedSubscription(
+        propertyId,
+        "Monthly Featured Plan (₹199/month)"
+      );
+      toast.success(
+        response?.message ||
+          "Featured request (₹199/month) submitted to Super Admin."
+      );
+      await loadOwnerData(false);
+    } catch (error) {
+      toast.error(
+        getErrorMessage(
+          error,
+          "Unable to submit featured request."
+        )
+      );
+    } finally {
+      setFeaturedSubmittingId("");
+    }
+  };
 
   const statistics = useMemo(() => {
     const result = {
@@ -965,6 +992,78 @@ function OwnerDashboard() {
                         </div>
                       )
                     )}
+                  </div>
+                )}
+              </article>
+
+              <article className="owner-dashboard-card owner-featured-card">
+                <div className="owner-card-heading">
+                  <div>
+                    <h2>
+                      ★ Featured Properties (₹199/month)
+                    </h2>
+
+                    <p>
+                      Promote your approved stays at the top of Hogenakkal Home Stays.
+                    </p>
+                  </div>
+
+                  <span className="owner-featured-price-pill">
+                    ₹199 / month
+                  </span>
+                </div>
+
+                {properties.filter((p) => p.approvalStatus === "approved").length === 0 ? (
+                  <div className="owner-empty-state">
+                    <span>★</span>
+                    <h3>No approved properties yet</h3>
+                    <p>Once your property is approved, you can request a ₹199/month Featured slot.</p>
+                  </div>
+                ) : (
+                  <div className="owner-property-list">
+                    {properties
+                      .filter((p) => p.approvalStatus === "approved")
+                      .map((property) => {
+                        const id = property._id || property.id;
+                        const reqStatus = property.featuredRequest?.status || "none";
+                        const isPending = reqStatus === "pending";
+                        const isFeatured = Boolean(property.isFeatured);
+
+                        return (
+                          <div className="owner-property-item" key={`feat-${id}`}>
+                            <div className="owner-property-icon">★</div>
+                            <div>
+                              <strong>{property.title || "Untitled property"}</strong>
+                              <span>
+                                {isFeatured
+                                  ? "Featured Active · Showcased at top"
+                                  : isPending
+                                  ? "Pending Super Admin Approval (₹199/mo)"
+                                  : reqStatus === "rejected"
+                                  ? "Request rejected · You can re-apply"
+                                  : "Standard listing · ₹199/mo to feature"}
+                              </span>
+                            </div>
+
+                            {isFeatured ? (
+                              <span className="owner-property-status approved">★ Featured</span>
+                            ) : isPending ? (
+                              <span className="owner-property-status pending">Pending</span>
+                            ) : (
+                              <button
+                                type="button"
+                                className="owner-feature-request-btn"
+                                disabled={featuredSubmittingId === id}
+                                onClick={() => handleRequestFeatured(id)}
+                              >
+                                {featuredSubmittingId === id
+                                  ? "Sending..."
+                                  : "Request ₹199/mo"}
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
                   </div>
                 )}
               </article>

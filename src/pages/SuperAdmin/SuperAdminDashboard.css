@@ -746,6 +746,47 @@
     rgba(8, 145, 178, 0.07);
 }
 
+.admin-featured-request-card {
+  grid-column: 1 / -1;
+  border-color: #FE932C;
+}
+
+.admin-featured-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-featured-approve-btn,
+.admin-featured-reject-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.admin-featured-approve-btn {
+  background: linear-gradient(135deg, #0E3566, #1D4E89);
+  color: #ffffff;
+}
+
+.admin-featured-approve-btn:hover:not(:disabled) {
+  background: #D97707;
+}
+
+.admin-featured-reject-btn {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.admin-featured-reject-btn:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
 .admin-recent-heading {
   padding: 17px 18px;
 
