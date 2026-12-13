@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import AppRoutes from "./routes/AppRoutes";
+import Navbar from "./components/Navbar/Navbar";
 
 const defaultMetadata = {
   title:
@@ -287,13 +288,51 @@ function App() {
       metadata.description
     );
 
+    const canonicalUrl = `https://hogenakkalhomestays.com${location.pathname === "/" ? "/" : location.pathname}`;
+    let canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (!canonicalTag) {
+      canonicalTag = document.createElement("link");
+      canonicalTag.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalTag);
+    }
+    canonicalTag.setAttribute("href", canonicalUrl);
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", metadata.title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", metadata.description);
+
     document.documentElement.setAttribute(
       "lang",
       "en"
     );
   }, [location.pathname]);
 
-  return <AppRoutes />;
+  const isStandaloneDashboard = [
+    "/super-admin",
+    "/admin",
+    "/owner",
+    "/manager",
+    "/property-admin",
+    "/booking-admin",
+    "/finance",
+    "/support",
+    "/edit-property",
+    "/my-properties",
+  ].some(
+    (prefix) =>
+      location.pathname === prefix ||
+      location.pathname.startsWith(`${prefix}/`)
+  );
+
+  return (
+    <>
+      {isStandaloneDashboard && <Navbar mobileOnly />}
+      <AppRoutes />
+    </>
+  );
 }
 
 export default App;

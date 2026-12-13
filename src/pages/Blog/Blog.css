@@ -27,6 +27,41 @@
   font-family: var(--hhs-font-display);
   font-size: clamp(26px, 4vw, 40px);
   color: var(--hhs-text, #191C1E);
+  margin: 0 0 8px;
+}
+
+.blog-hero-sub {
+  margin: 0 auto 18px;
+  max-width: 600px;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.blog-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.blog-filter-chip {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid #C3C6D0;
+  background: #FFFFFF;
+  color: #0E3566;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.blog-filter-chip.active,
+.blog-filter-chip:hover {
+  background: #0E3566;
+  color: #FFFFFF;
+  border-color: #0E3566;
 }
 
 .blog-grid {

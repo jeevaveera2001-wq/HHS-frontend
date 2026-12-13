@@ -27,7 +27,7 @@ const dashboardRoutes = {
   customer: "/dashboard",
 };
 
-function Navbar() {
+function Navbar({ mobileOnly = false }) {
   const navigate = useNavigate();
 
   const location = useLocation();
@@ -51,17 +51,41 @@ function Navbar() {
     user?.email ||
     "My Account";
 
+  const role = user?.role;
+
   const dashboardPath =
-    dashboardRoutes[user?.role] ||
+    dashboardRoutes[role] ||
     "/dashboard";
 
   const canUseCustomerPages = [
     "customer",
     "owner",
-  ].includes(user?.role);
+  ].includes(role);
 
-  const isOwner =
-    user?.role === "owner";
+  const canAddProperty = [
+    "owner",
+    "super_admin",
+    "property_admin",
+    "operations_manager",
+  ].includes(role);
+
+  const isOwner = role === "owner";
+
+  const propertiesRoute = isOwner
+    ? "/owner/properties"
+    : role === "super_admin"
+    ? "/super-admin/properties"
+    : role === "property_admin"
+    ? "/property-admin"
+    : null;
+
+  const bookingsRoute = isOwner
+    ? "/owner/bookings"
+    : role === "super_admin"
+    ? "/super-admin/bookings"
+    : role === "booking_manager"
+    ? "/booking-admin"
+    : null;
 
   const closeMenu = () => {
     setOpen(false);
@@ -130,7 +154,7 @@ function Navbar() {
 
   return (
     <>
-      <nav className="navbar">
+      <nav className={`navbar${mobileOnly ? " navbar-mobile-only" : ""}`}>
       <BrandLogo
         to="/"
         variant="navbar"
@@ -194,13 +218,37 @@ function Navbar() {
                   Dashboard
                 </Link>
 
-                <Link
-                  to="/profile"
-                  role="menuitem"
-                  onClick={closeMenu}
-                >
-                  Profile
-                </Link>
+                {canAddProperty && (
+                  <Link
+                    to="/add-property"
+                    role="menuitem"
+                    onClick={closeMenu}
+                  >
+                    Add Property
+                  </Link>
+                )}
+
+                {propertiesRoute && (
+                  <Link
+                    to={propertiesRoute}
+                    role="menuitem"
+                    onClick={closeMenu}
+                  >
+                    My Properties
+                  </Link>
+                )}
+
+                {bookingsRoute && (
+                  <Link
+                    to={bookingsRoute}
+                    role="menuitem"
+                    onClick={closeMenu}
+                  >
+                    {isOwner
+                      ? "Property Bookings"
+                      : "Bookings"}
+                  </Link>
+                )}
 
                 {canUseCustomerPages && (
                   <Link
@@ -222,42 +270,20 @@ function Navbar() {
                   </Link>
                 )}
 
-                {canUseCustomerPages && (
-                  <Link
-                    to="/support-tickets"
-                    role="menuitem"
-                    onClick={closeMenu}
-                  >
-                    Support Tickets
-                  </Link>
-                )}
-
-                {isOwner && (
-                  <Link
-                    to="/owner/properties"
-                    role="menuitem"
-                    onClick={closeMenu}
-                  >
-                    My Properties
-                  </Link>
-                )}
-
-                {isOwner && (
-                  <Link
-                    to="/owner/bookings"
-                    role="menuitem"
-                    onClick={closeMenu}
-                  >
-                    Property Bookings
-                  </Link>
-                )}
+                <Link
+                  to="/profile"
+                  role="menuitem"
+                  onClick={closeMenu}
+                >
+                  Profile
+                </Link>
 
                 <button
                   type="button"
                   role="menuitem"
                   onClick={handleLogout}
                 >
-                  Logout
+                  Sign Out
                 </button>
               </div>
             )}

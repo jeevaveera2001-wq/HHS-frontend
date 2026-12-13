@@ -1,62 +1,53 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import hogenakkalFallsImg from "../../assets/images/hogenakkal-falls.jpg";
-import coracleImg from "../../assets/images/Coracleride.jpg";
-import metturDamImg from "../../assets/images/metturdam.jpg";
+import { BLOG_POSTS } from "./blogPosts";
 import "./Blog.css";
 
-const BLOG_POSTS = [
-  {
-    id: "best-time-hogenakkal",
-    tag: "Travel Guide",
-    title: "Best Time to Visit Hogenakkal Falls & Book Stays",
-    image: hogenakkalFallsImg,
-    readTime: "4 min read",
-    content:
-      "The ideal time to visit Hogenakkal Falls is from October to March when the Kaveri River flows steadily with pleasant weather. Booking your homestay or riverside resort early ensures easy access to morning coracle rides and waterfall viewpoints.",
-  },
-  {
-    id: "coracle-crocodile-park",
-    tag: "Experiences",
-    title: "Coracle Boating & Crocodile Park Day Plan",
-    image: coracleImg,
-    readTime: "5 min read",
-    content:
-      "Start your morning with a traditional Parisal coracle ride through the Kaveri gorge, followed by a visit to the Hogenakkal Crocodile Park and hanging bridge. Most verified stays can help arrange licensed boatmen.",
-  },
-  {
-    id: "local-fish-fry-food",
-    tag: "Local Cuisine",
-    title: "Authentic Hogenakkal Fish Fry & Village Meals",
-    image: metturDamImg,
-    readTime: "3 min read",
-    content:
-      "Hogenakkal is famous for freshly caught Kaveri River fish marinated in local spices and fried riverside, alongside traditional South Indian plantain-leaf meals prepared by local hosts.",
-  },
-  {
-    id: "packages-coming-soon",
-    tag: "Packages Update",
-    title: "All-Inclusive Hogenakkal Packages Coming Soon",
-    image:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=900",
-    readTime: "2 min read",
-    content:
-      "Exciting updates are on the way: curated Hogenakkal packages combining verified stays, local food, coracle rides, Crocodile Park access, and online entry tickets.",
-  },
+const BLOG_CATEGORIES = [
+  "All",
+  "Bangalore 1-Day Trips",
+  "Chennai Getaways",
+  "Stays & Resorts",
+  "Experiences & Food",
 ];
 
 function Blog() {
   const [activePost, setActivePost] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredPosts = useMemo(() => {
+    if (selectedCategory === "All") return BLOG_POSTS;
+    return BLOG_POSTS.filter((post) => post.tag === selectedCategory);
+  }, [selectedCategory]);
 
   return (
     <main className="blog-page">
       <section className="blog-hero">
-        <span>Hogenakkal Travel Journal</span>
+        <span>Hogenakkal Travel Journal · {BLOG_POSTS.length} Guides</span>
         <h1>Stories &amp; Travel Guides</h1>
+        <p className="blog-hero-sub">
+          Curated 1-day chill itineraries for Bangalore IT pros, Chennai weekend
+          getaways, and verified Hogenakkal stay guides.
+        </p>
+
+        <div className="blog-filter-row" role="tablist" aria-label="Blog categories">
+          {BLOG_CATEGORIES.map((category) => (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === category}
+              className={`blog-filter-chip${selectedCategory === category ? " active" : ""}`}
+              onClick={() => setSelectedCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
       </section>
 
       <section className="blog-grid">
-        {BLOG_POSTS.map((post) => (
+        {filteredPosts.map((post) => (
           <article
             key={post.id}
             className="blog-card"

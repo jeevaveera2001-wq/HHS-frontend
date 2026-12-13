@@ -371,11 +371,19 @@
    MOBILE
 ========================================== */
 
+.navbar-mobile-only {
+  display: none;
+}
+
 .mobile-bottom-nav {
   display: none;
 }
 
 @media (max-width: 760px) {
+  .navbar-mobile-only {
+    display: flex;
+  }
+
   .navbar {
     top: 10px;
     width: calc(100% - 20px);
