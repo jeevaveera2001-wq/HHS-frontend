@@ -5,6 +5,8 @@ import {
   useState,
 } from "react";
 
+import { Link } from "react-router-dom";
+
 import {
   approveProperty,
   deleteProperty,
@@ -1118,6 +1120,13 @@ function PropertyAdmin() {
                           >
                             View
                           </button>
+
+                          <Link
+                            to={`/edit-property/${property._id}`}
+                            className="is-view"
+                          >
+                            Edit
+                          </Link>
 
                           {property.approvalStatus !==
                             "approved" && (

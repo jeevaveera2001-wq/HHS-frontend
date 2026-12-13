@@ -359,6 +359,30 @@ function EditProperty() {
                 <input id="pincode" name="pincode" value={form.pincode} onChange={handleChange} />
               </div>
 
+              <div className="property-form-field">
+                <label htmlFor="latitude">Latitude</label>
+                <input
+                  id="latitude"
+                  name="latitude"
+                  type="number"
+                  step="any"
+                  value={form.latitude}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="property-form-field">
+                <label htmlFor="longitude">Longitude</label>
+                <input
+                  id="longitude"
+                  name="longitude"
+                  type="number"
+                  step="any"
+                  value={form.longitude}
+                  onChange={handleChange}
+                />
+              </div>
+
               <div className="property-form-field form-full">
                 <label>Exact Location Pin</label>
                 <MapPicker lat={form.latitude} lng={form.longitude} onChange={handleLocationChange} />
