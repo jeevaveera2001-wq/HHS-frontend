@@ -9,25 +9,9 @@
 
   padding: 115px 28px 65px;
 
-  color: #102235;
+  color: #191C1E;
 
-  background:
-    radial-gradient(
-      circle at 10% 10%,
-      rgba(34, 211, 238, 0.13),
-      transparent 28rem
-    ),
-    radial-gradient(
-      circle at 90% 80%,
-      rgba(14, 165, 233, 0.12),
-      transparent 30rem
-    ),
-    linear-gradient(
-      145deg,
-      #f8fbfc 0%,
-      #edf8fc 50%,
-      #f5fbfd 100%
-    );
+  background: #F8F9FB;
 }
 
 .customer-dashboard-page *,
@@ -1345,48 +1329,55 @@
 
 @media (max-width: 600px) {
   .customer-dashboard-page {
-    padding: 95px 14px 40px;
+    padding: 76px 12px 86px;
   }
 
   .customer-welcome-card {
     min-height: auto;
-    padding: 31px 22px;
+    padding: 18px 16px;
 
-    border-radius: 21px;
+    border-radius: 16px;
   }
 
   .customer-welcome-content h1 {
-    font-size: 39px;
-    letter-spacing: -1.3px;
+    font-size: 24px;
+    letter-spacing: -0.02em;
   }
 
   .customer-welcome-content > p {
-    font-size: 13px;
+    font-size: 12.5px;
+    line-height: 1.45;
   }
 
   .customer-welcome-actions {
-    align-items: stretch;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .customer-primary-action,
   .customer-secondary-action {
     width: 100%;
+    padding: 10px 10px;
+    font-size: 12px;
+    justify-content: center;
+    text-align: center;
   }
 
   .customer-stat-grid,
   .customer-quick-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .customer-stat-card:last-child {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
 
   .customer-section-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .customer-section-heading > p {
@@ -1394,7 +1385,7 @@
   }
 
   .customer-owner-banner {
-    padding: 23px 19px;
+    padding: 16px 14px;
 
     grid-template-columns: 1fr;
   }

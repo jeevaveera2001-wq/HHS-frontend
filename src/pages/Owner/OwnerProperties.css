@@ -1,10 +1,8 @@
 .owner-properties-page {
   min-height: 100vh;
   padding: 42px;
-  color: #102235;
-  background:
-    radial-gradient(circle at 5% 5%, #cffafe, transparent 28rem),
-    #f4f8fb;
+  color: #191C1E;
+  background: #F8F9FB;
 }
 
 .owner-properties-header {
@@ -31,7 +29,7 @@
 }
 
 .owner-properties-header div > span {
-  color: #0891b2;
+  color: #D97707;
   font-size: 12px;
   font-weight: 850;
   text-transform: uppercase;
@@ -39,8 +37,9 @@
 
 .owner-properties-header h1 {
   margin: 7px 0;
-  color: #071827;
-  font-size: clamp(34px, 5vw, 48px);
+  color: #0E3566;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(30px, 4.5vw, 44px);
 }
 
 .owner-properties-header p {
@@ -55,15 +54,16 @@
   align-items: center;
   border-radius: 12px;
   color: #ffffff;
-  background: linear-gradient(135deg, #0e7490, #06b6d4);
+  background: linear-gradient(135deg, #0E3566, #1D4E89);
   text-decoration: none;
   font-weight: 800;
-  box-shadow: 0 6px 18px rgba(8, 145, 178, 0.25);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 18px rgba(14, 53, 102, 0.25);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
 
 .owner-add-property:hover {
-  opacity: 0.95;
+  background: #D97707;
+  opacity: 0.98;
   transform: translateY(-1px);
 }
 
@@ -478,33 +478,64 @@
 
 @media (max-width: 650px) {
   .owner-properties-page {
-    padding: 25px 13px;
+    padding: 76px 12px 86px;
   }
 
   .owner-properties-header {
     align-items: flex-start;
     flex-direction: column;
+    gap: 12px;
+  }
+
+  .owner-properties-header h1 {
+    font-size: 24px;
   }
 
   .owner-add-property {
     width: 100%;
+    min-height: 42px;
+    font-size: 13px;
     justify-content: center;
   }
 
-  .owner-property-summary,
-  .owner-properties-grid,
+  .owner-property-summary {
+    margin-top: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .owner-property-summary button,
+  .owner-property-summary article {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
   .owner-properties-toolbar {
     grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .owner-properties-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .owner-managed-footer {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 8px;
   }
 
   .owner-managed-actions {
     width: 100%;
-    justify-content: flex-end;
+    justify-content: space-between;
+  }
+
+  .owner-managed-actions a,
+  .owner-managed-actions button {
+    flex: 1;
+    justify-content: center;
+    padding: 7px 6px;
+    font-size: 10.5px;
   }
 }
