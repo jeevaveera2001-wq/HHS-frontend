@@ -4,17 +4,17 @@
 .explore-page {
   width: 100%;
   min-height: 100vh;
-  background-color: #f8fafc;
-  padding-bottom: 60px;
+  background: radial-gradient(circle at top right, rgba(254, 147, 44, 0.08), transparent 28rem), var(--hhs-bg, #F8F9FB);
+  padding-bottom: 72px;
 }
 
 /* =====================================
    Hero Section
 ===================================== */
 .explore-hero {
-  background: linear-gradient(to right, #0ea5e9, #0284c7);
+  background: linear-gradient(135deg, #0E3566 0%, #1d4e89 60%, #2B4C7E 100%);
   color: white;
-  padding: 60px 20px;
+  padding: 110px 20px 64px;
   text-align: center;
 }
 
@@ -207,26 +207,25 @@
    Property Card
 ===================================== */
 .explore-property-card {
-  background: white;
+  background: #FFFFFF;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease;
   display: flex;
   flex-direction: column;
-  border: 1px solid #f1f5f9;
+  border: 1px solid var(--hhs-outline, #C3C6D0);
 }
 
 .explore-property-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+  border-color: var(--hhs-primary, #0E3566);
 }
 
 .property-image-wrapper {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: #e2e8f0;
 }
@@ -284,36 +283,42 @@
 
 /* Card Body */
 .property-card-body {
-  padding: 20px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
+  gap: 8px;
   flex: 1;
-}
-
-.property-location {
-  font-size: 13px;
-  color: #64748b;
-  font-weight: 500;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  justify-content: space-between;
 }
 
 .property-card-body h3 {
-  margin: 0 0 12px 0;
-  font-size: 1.2rem;
-  line-height: 1.4;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.25;
+  min-width: 0;
 }
 
 .property-card-body h3 a {
   text-decoration: none;
-  color: #0f172a;
-  transition: color 0.2s ease;
+  color: var(--hhs-text, #191C1E);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s ease;
 }
 
 .property-card-body h3 a:hover {
-  color: #0ea5e9;
+  color: var(--hhs-primary, #0E3566);
+}
+
+.explore-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hhs-surface-std, #EDEEF0);
 }
 
 .property-details {
@@ -364,8 +369,9 @@
 }
 
 .property-price strong {
-  font-size: 1.3rem;
-  color: #0f172a;
+  font-family: var(--hhs-font-mono);
+  font-size: 14px;
+  color: var(--hhs-primary, #0E3566);
   line-height: 1;
 }
 
@@ -388,21 +394,23 @@
 }
 
 .view-property-button {
-  display: block;
-  text-align: center;
-  width: 100%;
-  padding: 12px;
-  background: #f8fafc;
-  color: #0ea5e9;
-  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  background: var(--hhs-primary, #0E3566);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-size: 11px;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid #e0f2fe;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
 }
 
 .view-property-button:hover {
-  background: #0ea5e9;
+  background: var(--hhs-primary-container, #2B4C7E);
   color: white;
 }
 

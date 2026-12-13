@@ -349,24 +349,17 @@ function Explore() {
                         <Link to={propertyPath}>{property.title}</Link>
                       </h3>
 
-                      <div className="property-card-footer">
+                      <div className="explore-card-row">
                         <div className="property-price">
-                          {Number(property.originalPrice) >
-                            Number(property.pricePerNight) && (
-                            <del>
-                              {formatPrice(property.originalPrice)}
-                            </del>
-                          )}
                           <strong>
                             {formatPrice(property.pricePerNight)}
                           </strong>
-                          <span>per night</span>
                         </div>
-                      </div>
 
-                      <Link className="view-property-button" to={propertyPath}>
-                        View property
-                      </Link>
+                        <Link className="view-property-button" to={propertyPath}>
+                          View Property
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 );
