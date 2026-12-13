@@ -173,19 +173,42 @@ repeat(2,1fr);
 
 
 @media(max-width:600px){
+  .why-section{
+    padding:40px 12px;
+  }
 
-.why-grid{
+  .why-heading{
+    margin-bottom:24px;
+  }
 
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
+  .why-heading h2{
+    font-size:24px;
+  }
 
-}
+  .why-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
 
+  .why-card{
+    padding:14px 10px;
+    border-radius:14px;
+  }
 
-.why-heading h2{
+  .why-icon{
+    width:40px;
+    height:40px;
+    font-size:18px;
+    margin-bottom:10px;
+  }
 
-font-size:26px;
+  .why-card h3{
+    font-size:14px;
+    margin-bottom:6px;
+  }
 
-}
-
+  .why-card p{
+    font-size:11px;
+    line-height:1.4;
+  }
 }

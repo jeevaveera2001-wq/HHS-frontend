@@ -728,8 +728,7 @@
   }
 
   .login-visual {
-    padding:
-      16px 8px;
+    display: none;
   }
 
   .login-brand-area {

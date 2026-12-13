@@ -30,7 +30,7 @@ const dashboardPaths = {
    */
 
   customer:
-    "/",
+    "/dashboard",
 };
 
 /* =====================================
