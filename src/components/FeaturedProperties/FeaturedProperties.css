@@ -1,90 +1,49 @@
 .featured-section{
-
-padding:100px 20px;
-
-background:#f8fafc;
-
+  padding: 64px 24px;
+  background: var(--hhs-bg);
 }
-
 
 .featured-container{
-
-max-width:1400px;
-
-margin:auto;
-
+  max-width: 1280px;
+  margin: auto;
 }
-
 
 .section-heading{
-
-text-align:center;
-
-margin-bottom:60px;
-
+  text-align: center;
+  margin-bottom: 40px;
 }
-
 
 .section-heading h2{
-
-font-size:45px;
-
-font-weight:800;
-
-color:#0f172a;
-
+  font-family: var(--hhs-font-display);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--hhs-text);
+  letter-spacing: -0.3px;
 }
-
 
 .section-heading p{
-
-margin-top:15px;
-
-color:#64748b;
-
-font-size:18px;
-
+  margin-top: 10px;
+  color: var(--hhs-text-muted);
+  font-size: 16px;
 }
-
-
 
 .property-grid{
-
-display:grid;
-
-grid-template-columns:
-repeat(4,1fr);
-
-gap:30px;
-
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
 }
-
-
 
 .property-card{
-
-background:white;
-
-border-radius:25px;
-
-overflow:hidden;
-
-box-shadow:
-0 10px 30px rgba(0,0,0,.08);
-
-transition:.4s;
-
+  background: var(--hhs-surface);
+  border: 1px solid var(--hhs-outline);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.12s ease-out, transform 0.12s ease-out;
 }
 
-
-
 .property-card:hover{
-
-transform:translateY(-10px);
-
-box-shadow:
-0 25px 50px rgba(0,0,0,.15);
-
+  transform: translateY(-4px);
+  border-color: var(--hhs-primary);
 }
 
 
@@ -267,31 +226,24 @@ background:#0284c7;
 /* Responsive */
 
 
-@media(max-width:1200px){
-
-.property-grid{
-
-grid-template-columns:repeat(2,1fr);
-
+@media(max-width:1024px){
+  .property-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
 }
-
-}
-
-
 
 @media(max-width:600px){
+  .featured-section{
+    padding: 48px 12px;
+  }
 
-.property-grid{
+  .property-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 
-grid-template-columns:1fr;
-
-}
-
-
-.section-heading h2{
-
-font-size:32px;
-
-}
-
+  .section-heading h2{
+    font-size: 26px;
+  }
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -28,6 +28,15 @@ function Hero() {
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(2);
   const [stayType, setStayType] = useState("");
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth <= 768 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   const handleSearch = (e, overrideType) => {
     if (e) e.preventDefault();
@@ -45,12 +54,21 @@ function Hero() {
 
   return (
     <section className="hero">
-      <div
-        className="hero-falls-bg"
-        style={{ backgroundImage: `url(${hogenakkalFallsImg})` }}
+      <video
+        key={isMobile ? "mobile-falls" : "desktop-falls"}
+        className="hero-video-bg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster={hogenakkalFallsImg}
         aria-hidden="true"
-      />
-      <div className="hero-falls-stream" aria-hidden="true" />
+      >
+        <source
+          src={isMobile ? "/videos/hero-mobile.mp4" : "/videos/hero-desktop.mp4"}
+          type="video/mp4"
+        />
+      </video>
       <div className="hero-overlay" aria-hidden="true" />
 
       <div className="hero-container">
@@ -61,7 +79,7 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            Kaveri River &amp; Hogenakkal Falls • Direct Stay Search
+            Cauvery Gorge &amp; Hogenakkal Falls • Direct Stay Search
           </motion.span>
 
           <motion.h1
@@ -70,7 +88,7 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
           >
-            Stay Steps Away from <span>Hogenakkal Falls</span>
+            Authentic Riverside <span>Homestays in Hogenakkal</span>
           </motion.h1>
 
           <motion.p
@@ -79,8 +97,8 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.65 }}
           >
-            Discover verified riverside resorts, cottages, hotels, and
-            homestays along the Kaveri River with instant search and booking.
+            Experience the roar of the Kaveri, traditional coracle rides, and
+            verified riverside cottages, resorts, and family stays.
           </motion.p>
 
           <motion.form
@@ -94,7 +112,7 @@ function Hero() {
               <div className="hero-search-field">
                 <FaMapMarkerAlt className="hero-search-icon" />
                 <div>
-                  <label htmlFor="hero-location">Location or Stay</label>
+                  <label htmlFor="hero-location">Where to stay</label>
                   <input
                     id="hero-location"
                     type="text"

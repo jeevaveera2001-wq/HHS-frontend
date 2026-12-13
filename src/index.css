@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+:root {
+  --hhs-primary: #0E3566;
+  --hhs-primary-container: #2B4C7E;
+  --hhs-secondary: #904D00;
+  --hhs-accent: #D97707;
+  --hhs-saffron: #FE932C;
+  --hhs-success: #15803D;
+  --hhs-bg: #F8F9FB;
+  --hhs-surface: #FFFFFF;
+  --hhs-surface-low: #F2F4F6;
+  --hhs-surface-std: #EDEEF0;
+  --hhs-text: #191C1E;
+  --hhs-text-muted: #43474F;
+  --hhs-outline: #C3C6D0;
+  --hhs-font-display: "Fraunces", Georgia, serif;
+  --hhs-font-body: "Geologica", system-ui, -apple-system, sans-serif;
+  --hhs-font-mono: "Red Hat Mono", monospace;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -11,7 +30,11 @@ html {
 }
 
 body {
-  font-family: Inter, sans-serif;
-  background: #f8fafc;
-  color: #0f172a;
+  font-family: var(--hhs-font-body);
+  background: var(--hhs-bg);
+  color: var(--hhs-text);
+}
+
+h1, h2, h3 {
+  font-family: var(--hhs-font-display);
 }
