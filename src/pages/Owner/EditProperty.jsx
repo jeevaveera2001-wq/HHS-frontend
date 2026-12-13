@@ -6,6 +6,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
 import { getPropertyForEdit, updateProperty } from "../../services/propertyService";
+import useAuth from "../../hooks/useAuth";
 import "../AddProperty/AddProperty.css";
 
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
@@ -99,6 +100,7 @@ function MapPicker({ lat, lng, onChange }) {
 function EditProperty() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const [form, setForm] = useState(null);
   const [existingImages, setExistingImages] = useState([]);
@@ -232,7 +234,8 @@ function EditProperty() {
 
       const res = await updateProperty(id, formData);
       toast.success(res?.message || "Property updated successfully!");
-      navigate("/owner/properties");
+      const isAdmin = ["admin", "super_admin"].includes(user?.role);
+      navigate(isAdmin ? "/super-admin/properties" : "/owner/properties");
     } catch (err) {
       toast.error(err?.data?.message || err.message || "Failed to update property.");
     } finally {

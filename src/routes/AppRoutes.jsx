@@ -1026,9 +1026,13 @@ function AppRoutes() {
 
 
         
-// Inside your owner/protected routes:
-<Route path="/edit-property/:id" element={<EditProperty />} />
-// or: <Route path="/owner/properties/edit/:id" element={<EditProperty />} />
+        <Route
+          path="/edit-property/:id"
+          element={createRoleElement(
+            EditProperty,
+            ["owner", "admin", "super_admin"]
+          )}
+        />
 
 
 

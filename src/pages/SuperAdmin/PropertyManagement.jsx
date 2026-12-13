@@ -862,6 +862,13 @@ function PropertyManagement() {
                           View details
                         </button>
 
+                        <Link
+                          to={`/edit-property/${property._id}`}
+                          className="details"
+                        >
+                          Edit
+                        </Link>
+
                         {property.approvalStatus !==
                           "approved" &&
                           property.isActive && (
@@ -1229,6 +1236,13 @@ function PropertyManagement() {
               >
                 Close
               </button>
+
+              <Link
+                to={`/edit-property/${selectedProperty._id}`}
+                className="modal-close-action"
+              >
+                Edit property
+              </Link>
 
               {selectedProperty.approvalStatus !==
                 "approved" &&
