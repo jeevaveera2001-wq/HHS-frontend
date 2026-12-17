@@ -554,7 +554,7 @@ function PropertyManagement() {
             className="property-admin-back"
             to="/super-admin"
           >
-            ← Super Admin Dashboard
+            ← Dashboard
           </Link>
 
           <span>

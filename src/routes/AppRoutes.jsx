@@ -12,6 +12,7 @@ import {
 
 import ProtectedRoute from "./ProtectedRoute";
 import RoleRoute from "./RoleRoute";
+import AdminShell from "../components/AdminShell/AdminShell";
 import EditProperty from "../pages/Owner/EditProperty";
 import BrandLogo from "../components/BrandLogo/BrandLogo";
 
@@ -365,6 +366,21 @@ const createRoleElement = (
       allowedRoles={allowedRoles}
     >
       <Component />
+    </RoleRoute>
+  );
+};
+
+const createAdminElement = (
+  Component,
+  allowedRoles
+) => {
+  return (
+    <RoleRoute
+      allowedRoles={allowedRoles}
+    >
+      <AdminShell>
+        <Component />
+      </AdminShell>
     </RoleRoute>
   );
 };
@@ -770,7 +786,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/owner-requests"
-          element={createRoleElement(
+          element={createAdminElement(
             OwnerRequests,
             [
               "admin",
@@ -797,7 +813,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/staff"
-          element={createRoleElement(
+          element={createAdminElement(
             StaffManagement,
             ["operations_manager", "super_admin"]
           )}
@@ -807,7 +823,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/users"
-          element={createRoleElement(
+          element={createAdminElement(
             UserManagement,
             [
               "admin",
@@ -821,7 +837,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/owners"
-          element={createRoleElement(
+          element={createAdminElement(
             UserManagement,
             [
               "admin",
@@ -837,7 +853,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/properties"
-          element={createRoleElement(
+          element={createAdminElement(
             PropertyAdmin,
             [
               "admin",
@@ -852,7 +868,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/bookings"
-          element={createRoleElement(
+          element={createAdminElement(
             BookingManagement,
             [
               "admin",
@@ -867,7 +883,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/reviews"
-          element={createRoleElement(
+          element={createAdminElement(
             ReviewManagement,
             [
               "admin",
@@ -881,7 +897,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/support"
-          element={createRoleElement(
+          element={createAdminElement(
             SupportManagement,
             [
               "admin",
@@ -896,7 +912,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/enquiries"
-          element={createRoleElement(
+          element={createAdminElement(
             EnquiryManagement,
             [
               "admin",
@@ -910,7 +926,7 @@ function AppRoutes() {
 
         <Route
           path="/super-admin/finance"
-          element={createRoleElement(
+          element={createAdminElement(
             FinanceDashboard,
             [
               "admin",
@@ -925,7 +941,7 @@ function AppRoutes() {
 
         <Route
           path="/support"
-          element={createRoleElement(
+          element={createAdminElement(
             SupportManagement,
             [
               "admin",
@@ -951,7 +967,7 @@ function AppRoutes() {
 
         <Route
           path="/property-admin"
-          element={createRoleElement(
+          element={createAdminElement(
             PropertyAdmin,
             [
               "admin",
@@ -964,7 +980,7 @@ function AppRoutes() {
 
         <Route
           path="/booking-admin"
-          element={createRoleElement(
+          element={createAdminElement(
             BookingManagement,
             [
               "booking_manager",
@@ -976,7 +992,7 @@ function AppRoutes() {
 
         <Route
           path="/finance"
-          element={createRoleElement(
+          element={createAdminElement(
             FinanceDashboard,
             [
               "admin",
@@ -990,7 +1006,7 @@ function AppRoutes() {
 
         <Route
           path="/finance/payout-accounts"
-          element={createRoleElement(
+          element={createAdminElement(
             PayoutAccountManagement,
             [
               "admin",

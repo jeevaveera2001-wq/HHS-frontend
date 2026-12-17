@@ -12,6 +12,7 @@ import {
 import { toast } from "react-toastify";
 
 import useAuth from "../../hooks/useAuth";
+import AdminShell from "../../components/AdminShell/AdminShell";
 
 import {
   getDashboardStatistics,
@@ -859,105 +860,15 @@ function SuperAdminDashboard() {
   };
 
   return (
+    <AdminShell
+      badgeCounts={{
+        "/super-admin/reviews":
+          statistics.reviews.unreplied,
+        "/super-admin/owner-requests":
+          pendingOwnerRequests,
+      }}
+    >
     <main className="super-admin-page">
-      {/* Sidebar */}
-
-      <aside className="admin-sidebar">
-        <Link
-          className="admin-brand"
-          to="/super-admin"
-        >
-          <span>HHS</span>
-
-          <div>
-            <strong>
-              Control Centre
-            </strong>
-
-            <small>
-              Hogenakkal Home Stays
-            </small>
-          </div>
-        </Link>
-
-        <nav className="admin-navigation">
-          <Link
-            className="admin-nav-link active"
-            to="/super-admin"
-          >
-            <span>◫</span>
-            Dashboard
-          </Link>
-
-          {panelItems.map((item) => (
-            <Link
-              className="admin-nav-link"
-              to={item.path}
-              key={item.path}
-            >
-              <span>{item.icon}</span>
-
-              {item.title}
-
-              {item.path ===
-                "/super-admin/reviews" &&
-                statistics.reviews
-                  .unreplied > 0 && (
-                  <small className="admin-nav-count">
-                    {
-                      statistics.reviews
-                        .unreplied
-                    }
-                  </small>
-                )}
-
-              {item.path ===
-                "/super-admin/owner-requests" &&
-                pendingOwnerRequests >
-                  0 && (
-                  <small className="admin-nav-count">
-                    {
-                      pendingOwnerRequests
-                    }
-                  </small>
-                )}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="admin-sidebar-footer">
-          <div className="admin-user-mini">
-            <div className="admin-mini-avatar">
-              {user?.fullName
-                ?.trim()
-                .charAt(0)
-                .toUpperCase() ||
-                "A"}
-            </div>
-
-            <div>
-              <strong>
-                {user?.fullName ||
-                  "Administrator"}
-              </strong>
-
-              <small>
-                {user?.role === "operations_manager"
-                  ? "Operations Manager"
-                  : "Super Admin"}
-              </small>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleLogout}
-          >
-            Sign out
-          </button>
-        </div>
-      </aside>
-
       {/* Main dashboard */}
 
       <section className="admin-main-content">
@@ -968,7 +879,7 @@ function SuperAdminDashboard() {
             </span>
 
             <h1>
-              Super Admin Dashboard
+              Dashboard
             </h1>
 
             <p>
@@ -1800,6 +1711,7 @@ function SuperAdminDashboard() {
         </section>
       </section>
     </main>
+    </AdminShell>
   );
 }
 

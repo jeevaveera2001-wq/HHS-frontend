@@ -340,7 +340,7 @@ function UserManagement() {
             className="user-management-back"
             to="/super-admin"
           >
-            ← Super Admin Dashboard
+            ← Dashboard
           </Link>
 
           <span>

@@ -233,7 +233,7 @@ function EnquiryManagement() {
             to="/super-admin"
             className="enquiry-back-link"
           >
-            ← Super Admin Dashboard
+            ← Dashboard
           </Link>
 
           <span>

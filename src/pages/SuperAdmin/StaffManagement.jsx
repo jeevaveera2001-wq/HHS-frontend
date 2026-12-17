@@ -310,7 +310,7 @@ function StaffManagement() {
             className="staff-back-link"
             to="/super-admin"
           >
-            ← Super Admin Dashboard
+            ← Dashboard
           </Link>
 
           <span>Hogenakkal Home Stays Staff Control</span>
