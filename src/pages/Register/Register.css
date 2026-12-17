@@ -481,45 +481,27 @@
   }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 768px) {
   .register-wrapper {
     padding:
-      90px 13px
-      35px;
+      84px 14px
+      32px;
+    justify-content: center;
     background-position:
       43% center;
   }
 
   .register-visual {
-    padding: 16px 8px;
+    display: none;
   }
 
-  .register-brand-area {
-    justify-content: center;
-    text-align: left;
-  }
-
-  .register-page-logo {
-    width: 105px;
-    height: 105px;
-  }
-
-  .register-content,
-  .register-message {
-    text-align: center;
-  }
-
-  .register-content h1 {
-    font-size: 39px;
-  }
-
-  .register-features {
-    justify-content: center;
+  .register-area {
+    margin-top: 0;
   }
 
   .register-card {
-    padding: 27px 20px;
-    border-radius: 21px;
+    padding: 24px 18px;
+    border-radius: 18px;
   }
 }
 

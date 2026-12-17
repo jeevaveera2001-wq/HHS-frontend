@@ -18,7 +18,7 @@ import "./Navbar.css";
 
 const dashboardRoutes = {
   super_admin: "/super-admin",
-  operations_manager: "/manager",
+  operations_manager: "/super-admin",
   property_admin: "/property-admin",
   booking_manager: "/booking-admin",
   finance_manager: "/finance",
@@ -73,7 +73,7 @@ function Navbar({ mobileOnly = false }) {
 
   const propertiesRoute = isOwner
     ? "/owner/properties"
-    : role === "super_admin"
+    : ["super_admin", "operations_manager"].includes(role)
     ? "/super-admin/properties"
     : role === "property_admin"
     ? "/property-admin"
@@ -81,7 +81,7 @@ function Navbar({ mobileOnly = false }) {
 
   const bookingsRoute = isOwner
     ? "/owner/bookings"
-    : role === "super_admin"
+    : ["super_admin", "operations_manager"].includes(role)
     ? "/super-admin/bookings"
     : role === "booking_manager"
     ? "/booking-admin"

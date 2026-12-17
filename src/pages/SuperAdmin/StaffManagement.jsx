@@ -15,6 +15,7 @@ import useAuth from "../../hooks/useAuth";
 
 import {
   createStaffMember,
+  deleteStaffMember,
   getStaffMembers,
   toggleStaffStatus,
 } from "../../services/staffService";
@@ -40,7 +41,9 @@ const roleLabels = {
 
 function StaffManagement() {
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { user: loggedInUser, logout } = useAuth();
+  const isSuperAdmin =
+    loggedInUser?.role === "super_admin";
 
   const [staffMembers, setStaffMembers] =
     useState([]);
@@ -251,6 +254,38 @@ function StaffManagement() {
             : member
         )
       );
+    } catch (error) {
+      if (error.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+
+      toast.error(error.message);
+    } finally {
+      setStatusUpdating(null);
+    }
+  };
+
+  const handleDeleteStaff = async (
+    staffMember
+  ) => {
+    const confirmed = window.confirm(
+      `Permanently delete staff account ${staffMember.fullName}? This action cannot be undone.`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      setStatusUpdating(staffMember._id);
+
+      const data = await deleteStaffMember(
+        staffMember._id
+      );
+
+      toast.success(data.message);
+      await loadStaff();
     } catch (error) {
       if (error.status === 401) {
         handleUnauthorized();
@@ -500,31 +535,53 @@ function StaffManagement() {
                           <span className="protected-account">
                             Protected
                           </span>
-                        ) : (
-                          <button
-                            type="button"
-                            className={
-                              staffMember.isActive
-                                ? "staff-status-button deactivate"
-                                : "staff-status-button activate"
-                            }
-                            disabled={
-                              statusUpdating ===
+                        ) : isSuperAdmin ? (
+                          <div className="staff-action-buttons" style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                            <button
+                              type="button"
+                              className={
+                                staffMember.isActive
+                                  ? "staff-status-button deactivate"
+                                  : "staff-status-button activate"
+                              }
+                              disabled={
+                                statusUpdating ===
+                                staffMember._id
+                              }
+                              onClick={() =>
+                                handleStatusToggle(
+                                  staffMember
+                                )
+                              }
+                            >
+                              {statusUpdating ===
                               staffMember._id
-                            }
-                            onClick={() =>
-                              handleStatusToggle(
-                                staffMember
-                              )
-                            }
-                          >
-                            {statusUpdating ===
-                            staffMember._id
-                              ? "Updating..."
-                              : staffMember.isActive
-                                ? "Deactivate"
-                                : "Activate"}
-                          </button>
+                                ? "Updating..."
+                                : staffMember.isActive
+                                  ? "Deactivate"
+                                  : "Activate"}
+                            </button>
+
+                            <button
+                              type="button"
+                              className="staff-status-button deactivate"
+                              disabled={
+                                statusUpdating ===
+                                staffMember._id
+                              }
+                              onClick={() =>
+                                handleDeleteStaff(
+                                  staffMember
+                                )
+                              }
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="protected-account">
+                            View only
+                          </span>
                         )}
                       </td>
                     </tr>
@@ -676,9 +733,11 @@ function StaffManagement() {
                     Finance Manager
                   </option>
 
-                  <option value="operations_manager">
-                    Operations Manager
-                  </option>
+                  {isSuperAdmin && (
+                    <option value="operations_manager">
+                      Operations Manager
+                    </option>
+                  )}
                 </select>
               </div>
 

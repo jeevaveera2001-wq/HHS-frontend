@@ -1,0 +1,358 @@
+/* ==========================================
+   ADMIN & STAFF COMPACT WHITE / BLACK THEME
+   Applies only to Super Admin, Operations Manager,
+   Property Admin, Booking Manager, Finance Manager,
+   and Support pages. Owner & User pages stay untouched.
+========================================== */
+
+:is(
+  main.super-admin-page,
+  main.booking-management-page,
+  main.enquiry-admin-page,
+  main.finance-dashboard-page,
+  main.payout-management-page,
+  main.property-admin-page,
+  main.staff-management-page,
+  main.user-management-page,
+  main.owner-admin-page,
+  main.review-management-page,
+  main.support-management-page
+) {
+  background: #ffffff;
+  color: #111111;
+}
+
+/* Compact Super Admin / Operations Manager Layout */
+main.super-admin-page {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+main.super-admin-page .admin-sidebar {
+  padding: 16px 12px;
+  background: #0a0a0a;
+  color: #f5f5f5;
+  border-right: 1px solid #262626;
+}
+
+main.super-admin-page .admin-brand {
+  padding: 0 6px 14px;
+  gap: 10px;
+}
+
+main.super-admin-page .admin-brand > span {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-size: 12px;
+}
+
+main.super-admin-page .admin-brand strong {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+main.super-admin-page .admin-brand small,
+main.super-admin-page .admin-user-mini small {
+  color: #a3a3a3;
+  font-size: 10px;
+}
+
+main.super-admin-page .admin-navigation {
+  gap: 2px;
+}
+
+main.super-admin-page .admin-nav-link {
+  min-height: 34px;
+  padding: 6px 10px;
+  gap: 9px;
+  border-radius: 7px;
+  color: #d4d4d4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+main.super-admin-page .admin-nav-link > span {
+  width: 16px;
+  font-size: 13px;
+}
+
+main.super-admin-page .admin-nav-link:hover,
+main.super-admin-page .admin-nav-link.active {
+  background: #ffffff;
+  color: #0a0a0a;
+  transform: none;
+}
+
+main.super-admin-page .admin-nav-count {
+  min-width: 18px;
+  height: 18px;
+  background: #262626;
+  color: #ffffff;
+  font-size: 10px;
+}
+
+main.super-admin-page .admin-nav-link:hover .admin-nav-count,
+main.super-admin-page .admin-nav-link.active .admin-nav-count {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+main.super-admin-page .admin-sidebar-footer {
+  padding-top: 12px;
+  border-top-color: #262626;
+}
+
+main.super-admin-page .admin-mini-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-size: 12px;
+}
+
+main.super-admin-page .admin-sidebar-footer > button {
+  min-height: 34px;
+  margin-top: 10px;
+  border-radius: 7px;
+  background: #171717;
+  color: #ffffff;
+  border: 1px solid #404040;
+  font-size: 11px;
+}
+
+main.super-admin-page .admin-sidebar-footer > button:hover {
+  background: #ffffff;
+  color: #0a0a0a;
+  border-color: #ffffff;
+}
+
+/* Compact Main Content */
+main.super-admin-page .admin-main-content {
+  padding: 20px 24px;
+}
+
+main.super-admin-page .admin-topbar {
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
+main.super-admin-page .admin-topbar > div:first-child > span {
+  color: #525252;
+  font-size: 10px;
+}
+
+main.super-admin-page .admin-topbar h1 {
+  color: #0a0a0a;
+  font-family: inherit;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+}
+
+main.super-admin-page .admin-topbar p {
+  margin-top: 4px;
+  color: #525252;
+  font-size: 12px;
+}
+
+main.super-admin-page .admin-refresh-button,
+main.super-admin-page .admin-add-property {
+  min-height: 34px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  box-shadow: none;
+}
+
+main.super-admin-page .admin-refresh-button {
+  color: #0a0a0a;
+  background: #ffffff;
+  border: 1px solid #d4d4d4;
+}
+
+main.super-admin-page .admin-refresh-button:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #0a0a0a;
+  transform: none;
+}
+
+main.super-admin-page .admin-add-property {
+  color: #ffffff;
+  background: #0a0a0a;
+  border: 1px solid #0a0a0a;
+}
+
+main.super-admin-page .admin-add-property:hover {
+  color: #0a0a0a;
+  background: #ffffff;
+  border-color: #0a0a0a;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Compact Stat & Panel Cards */
+main.super-admin-page .admin-stat-grid {
+  gap: 10px;
+}
+
+main.super-admin-page .admin-stat-card {
+  padding: 12px 14px;
+  gap: 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  box-shadow: none;
+}
+
+main.super-admin-page .admin-stat-card:hover {
+  border-color: #0a0a0a;
+  box-shadow: none;
+  transform: none;
+}
+
+main.super-admin-page .stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #f5f5f5 !important;
+  color: #0a0a0a !important;
+  border: 1px solid #e5e5e5;
+}
+
+main.super-admin-page .admin-stat-card strong {
+  color: #0a0a0a;
+  font-size: 18px;
+}
+
+main.super-admin-page .admin-stat-card span,
+main.super-admin-page .admin-stat-card small {
+  color: #525252;
+  font-size: 11px;
+}
+
+main.super-admin-page .admin-section-header {
+  margin: 18px 0 10px;
+}
+
+main.super-admin-page .admin-section-header h2 {
+  color: #0a0a0a;
+  font-size: 15px;
+}
+
+main.super-admin-page .admin-panel-grid,
+main.super-admin-page .admin-panels-grid {
+  gap: 10px;
+}
+
+main.super-admin-page .admin-panel-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+main.super-admin-page .admin-panel-card:hover {
+  border-color: #0a0a0a;
+  background: #fafafa;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Shared Monochrome Styling for All Admin & Staff Sub-Pages */
+:is(
+  main.booking-management-page,
+  main.enquiry-admin-page,
+  main.finance-dashboard-page,
+  main.payout-management-page,
+  main.property-admin-page,
+  main.staff-management-page,
+  main.user-management-page,
+  main.owner-admin-page,
+  main.review-management-page,
+  main.support-management-page
+) {
+  padding-top: 20px;
+  padding-bottom: 28px;
+}
+
+:is(
+  main.booking-management-page,
+  main.enquiry-admin-page,
+  main.finance-dashboard-page,
+  main.payout-management-page,
+  main.property-admin-page,
+  main.staff-management-page,
+  main.user-management-page,
+  main.owner-admin-page,
+  main.review-management-page,
+  main.support-management-page
+) h1 {
+  color: #0a0a0a;
+  font-family: inherit;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+}
+
+:is(
+  main.booking-management-page,
+  main.enquiry-admin-page,
+  main.finance-dashboard-page,
+  main.payout-management-page,
+  main.property-admin-page,
+  main.staff-management-page,
+  main.user-management-page,
+  main.owner-admin-page,
+  main.review-management-page,
+  main.support-management-page
+) h2,
+:is(
+  main.booking-management-page,
+  main.enquiry-admin-page,
+  main.finance-dashboard-page,
+  main.payout-management-page,
+  main.property-admin-page,
+  main.staff-management-page,
+  main.user-management-page,
+  main.owner-admin-page,
+  main.review-management-page,
+  main.support-management-page
+) h3 {
+  color: #0a0a0a;
+}
+
+:is(
+  main.booking-management-page,
+  main.enquiry-admin-page,
+  main.finance-dashboard-page,
+  main.payout-management-page,
+  main.property-admin-page,
+  main.staff-management-page,
+  main.user-management-page,
+  main.owner-admin-page,
+  main.review-management-page,
+  main.support-management-page
+) header a[class*="back"] {
+  color: #0a0a0a;
+  border-color: #d4d4d4;
+  background: #ffffff;
+}
+
+:is(
+  main.booking-management-page,
+  main.enquiry-admin-page,
+  main.finance-dashboard-page,
+  main.payout-management-page,
+  main.property-admin-page,
+  main.staff-management-page,
+  main.user-management-page,
+  main.owner-admin-page,
+  main.review-management-page,
+  main.support-management-page
+) header a[class*="back"]:hover {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+}

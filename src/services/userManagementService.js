@@ -151,3 +151,21 @@ export const toggleUserStatus = async (
 
   return handleResponse(response);
 };
+
+/* =====================================
+   Delete customer or property owner
+===================================== */
+
+export const deleteUser = async (
+  userId
+) => {
+  const response = await fetch(
+    `${API_URL}/users/${userId}`,
+    {
+      method: "DELETE",
+      headers: getHeaders(),
+    }
+  );
+
+  return handleResponse(response);
+};

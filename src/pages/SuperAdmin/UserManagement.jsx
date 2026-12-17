@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import useAuth from "../../hooks/useAuth";
 
 import {
+  deleteUser,
   getUsers,
   toggleUserStatus,
   toggleUserVerification,
@@ -81,6 +82,9 @@ function UserManagement() {
     "operations_manager",
     "super_admin",
   ].includes(loggedInUser?.role);
+
+  const canDelete =
+    loggedInUser?.role === "super_admin";
 
   const handleUnauthorized = useCallback(() => {
     logout();
@@ -262,6 +266,43 @@ function UserManagement() {
         );
 
       updateLocalUser(data.user);
+      toast.success(data.message);
+      await loadUsers();
+    } catch (error) {
+      if (error.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+
+      toast.error(error.message);
+    } finally {
+      setActionId(null);
+    }
+  };
+
+  const handleDeleteUser = async (
+    selectedUser
+  ) => {
+    const label =
+      selectedUser.role === "owner"
+        ? "property owner"
+        : "user";
+
+    const confirmed = window.confirm(
+      `Permanently delete ${label} ${selectedUser.fullName}? This action cannot be undone.`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      setActionId(selectedUser._id);
+
+      const data = await deleteUser(
+        selectedUser._id
+      );
+
       toast.success(data.message);
       await loadUsers();
     } catch (error) {
@@ -635,6 +676,23 @@ function UserManagement() {
                                 : selectedUser.isActive
                                   ? "Suspend"
                                   : "Activate"}
+                            </button>
+                          )}
+
+                          {canDelete && (
+                            <button
+                              type="button"
+                              className="suspend-action"
+                              disabled={updating}
+                              onClick={() =>
+                                handleDeleteUser(
+                                  selectedUser
+                                )
+                              }
+                            >
+                              {updating
+                                ? "Deleting..."
+                                : "Delete"}
                             </button>
                           )}
                         </div>

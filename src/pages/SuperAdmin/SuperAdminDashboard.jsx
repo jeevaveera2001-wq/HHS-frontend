@@ -942,7 +942,9 @@ function SuperAdminDashboard() {
               </strong>
 
               <small>
-                Super Admin
+                {user?.role === "operations_manager"
+                  ? "Operations Manager"
+                  : "Super Admin"}
               </small>
             </div>
           </div>

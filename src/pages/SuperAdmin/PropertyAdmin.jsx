@@ -17,6 +17,7 @@ import {
   updatePropertyFeaturedStatus,
 } from "../../services/propertyService";
 
+import useAuth from "../../hooks/useAuth";
 import usePropertyRealtime from "../../hooks/usePropertyRealtime";
 
 import "./PropertyAdmin.css";
@@ -109,6 +110,9 @@ const getCoverImage = (property) => {
 };
 
 function PropertyAdmin() {
+  const { user } = useAuth();
+  const canDeleteProperty =
+    user?.role !== "operations_manager";
   const [
     properties,
     setProperties,
@@ -1164,22 +1168,24 @@ function PropertyAdmin() {
                             </button>
                           )}
 
-                          <button
-                            type="button"
-                            className="is-delete"
-                            onClick={() =>
-                              handleDelete(
-                                property
-                              )
-                            }
-                            disabled={
-                              isWorking
-                            }
-                          >
-                            {isWorking
-                              ? "Working…"
-                              : "Delete"}
-                          </button>
+                          {canDeleteProperty && (
+                            <button
+                              type="button"
+                              className="is-delete"
+                              onClick={() =>
+                                handleDelete(
+                                  property
+                                )
+                              }
+                              disabled={
+                                isWorking
+                              }
+                            >
+                              {isWorking
+                                ? "Working…"
+                                : "Delete"}
+                            </button>
+                          )}
                         </div>
                       </div>
                     </article>

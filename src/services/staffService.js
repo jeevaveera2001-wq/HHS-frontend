@@ -151,3 +151,21 @@ export const toggleStaffStatus = async (
 
   return handleResponse(response);
 };
+
+/* =====================================
+   Delete staff member
+===================================== */
+
+export const deleteStaffMember = async (
+  staffId
+) => {
+  const response = await fetch(
+    `${API_URL}/staff/${staffId}`,
+    {
+      method: "DELETE",
+      headers: getHeaders(),
+    }
+  );
+
+  return handleResponse(response);
+};

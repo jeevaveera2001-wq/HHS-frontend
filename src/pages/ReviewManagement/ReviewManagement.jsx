@@ -1225,26 +1225,28 @@ function ReviewManagement() {
                                     : "Restore review"}
                               </button>
 
-                              <button
-                                type="button"
-                                className="delete"
-                                onClick={() => {
-                                  handleDelete(
-                                    review
-                                  );
-                                }}
-                                disabled={
-                                  actionId ===
+                              {user?.role === "super_admin" && (
+                                <button
+                                  type="button"
+                                  className="delete"
+                                  onClick={() => {
+                                    handleDelete(
+                                      review
+                                    );
+                                  }}
+                                  disabled={
+                                    actionId ===
+                                    "delete-" +
+                                      reviewId
+                                  }
+                                >
+                                  {actionId ===
                                   "delete-" +
                                     reviewId
-                                }
-                              >
-                                {actionId ===
-                                "delete-" +
-                                  reviewId
-                                  ? "Deleting..."
-                                  : "Delete"}
-                              </button>
+                                    ? "Deleting..."
+                                    : "Delete"}
+                                </button>
+                              )}
                             </>
                           )}
                         </div>

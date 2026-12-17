@@ -208,10 +208,12 @@ function PayoutAccountManagement() {
     setActionLoading,
   ] = useState(false);
 
-  const dashboardPath =
-    user?.role === "super_admin"
-      ? "/super-admin"
-      : "/finance";
+  const dashboardPath = [
+    "operations_manager",
+    "super_admin",
+  ].includes(user?.role)
+    ? "/super-admin"
+    : "/finance";
 
   const handleUnauthorized =
     useCallback(() => {

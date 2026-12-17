@@ -7,7 +7,7 @@ const dashboardPaths = {
     "/super-admin",
 
   operations_manager:
-    "/manager",
+    "/super-admin",
 
   property_admin:
     "/property-admin",

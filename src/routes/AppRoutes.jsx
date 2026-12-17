@@ -762,7 +762,7 @@ function AppRoutes() {
           path="/super-admin"
           element={createRoleElement(
             SuperAdminDashboard,
-            ["super_admin"]
+            ["operations_manager", "super_admin"]
           )}
         />
 
@@ -799,7 +799,7 @@ function AppRoutes() {
           path="/super-admin/staff"
           element={createRoleElement(
             StaffManagement,
-            ["super_admin"]
+            ["operations_manager", "super_admin"]
           )}
         />
 
@@ -900,6 +900,7 @@ function AppRoutes() {
             EnquiryManagement,
             [
               "admin",
+              "operations_manager",
               "super_admin",
             ]
           )}
@@ -940,12 +941,12 @@ function AppRoutes() {
 
         <Route
           path="/manager"
-          element={createRoleElement(
-            Dashboard,
-            [
-              "operations_manager",
-            ]
-          )}
+          element={
+            <Navigate
+              to="/super-admin"
+              replace
+            />
+          }
         />
 
         <Route
@@ -994,6 +995,7 @@ function AppRoutes() {
             [
               "admin",
               "finance_manager",
+              "operations_manager",
               "super_admin",
             ]
           )}
