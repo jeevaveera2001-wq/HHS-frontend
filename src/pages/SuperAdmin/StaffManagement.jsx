@@ -398,9 +398,11 @@ function StaffManagement() {
               }
             >
               <option value="">All roles</option>
-              <option value="super_admin">
-                Super Admin
-              </option>
+              {isSuperAdmin && (
+                <option value="super_admin">
+                  Super Admin
+                </option>
+              )}
               <option value="operations_manager">
                 Operations Manager
               </option>
@@ -474,7 +476,14 @@ function StaffManagement() {
               </thead>
 
               <tbody>
-                {staffMembers.map(
+                {staffMembers
+                  .filter(
+                    (staffMember) =>
+                      isSuperAdmin ||
+                      staffMember.role !==
+                        "super_admin"
+                  )
+                  .map(
                   (staffMember) => (
                     <tr key={staffMember._id}>
                       <td>
