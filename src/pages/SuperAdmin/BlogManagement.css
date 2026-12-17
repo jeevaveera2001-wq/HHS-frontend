@@ -1,0 +1,424 @@
+.hhs-blog-admin {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f4f8fb;
+  color: #102235;
+}
+
+.hhs-blog-admin-header {
+  max-width: 1440px;
+  margin: 0 auto 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hhs-blog-eyebrow {
+  color: #0891b2;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+}
+
+.hhs-blog-admin-header h1 {
+  margin: 6px 0;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.hhs-blog-admin-header p {
+  margin: 0;
+  max-width: 780px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.hhs-blog-stats {
+  max-width: 1440px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hhs-blog-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.hhs-blog-stat-card span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.hhs-blog-stat-card strong {
+  font-size: 26px;
+  color: #0f172a;
+}
+
+.hhs-blog-stat-card strong.is-on {
+  color: #059669;
+}
+
+.hhs-blog-stat-card strong.is-off {
+  color: #d97706;
+}
+
+.hhs-blog-workspace-grid {
+  max-width: 1440px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.hhs-blog-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.hhs-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hhs-panel-head h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.hhs-panel-head p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.hhs-blog-panel label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.hhs-blog-panel input[type="text"],
+.hhs-blog-panel input[type="url"],
+.hhs-blog-panel input[type="number"],
+.hhs-blog-panel input[type="search"],
+.hhs-blog-panel select,
+.hhs-blog-panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.hhs-form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hhs-form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hhs-switch-label,
+.hhs-checkbox-inline {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.hhs-switch-label input,
+.hhs-checkbox-inline input {
+  width: auto !important;
+}
+
+.hhs-automation-meta {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.hhs-ai-writer-box {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.hhs-ai-writer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hhs-ai-writer-header strong {
+  color: #0f766e;
+  font-size: 15px;
+}
+
+.hhs-ai-writer-header span {
+  font-size: 12px;
+  color: #0e7490;
+  font-weight: 700;
+}
+
+.hhs-quick-chips,
+.hhs-image-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hhs-chip {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hhs-chip.is-selected {
+  border-color: #0891b2;
+  background: #ecfeff;
+  color: #0e7490;
+}
+
+.hhs-manual-form {
+  display: grid;
+  gap: 12px;
+}
+
+.hhs-panel-actions,
+.hhs-ai-writer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hhs-btn-primary,
+.hhs-btn-secondary,
+.hhs-btn-ghost {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hhs-btn-primary {
+  background: #0891b2;
+  color: #ffffff;
+}
+
+.hhs-btn-primary:disabled,
+.hhs-btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hhs-btn-secondary {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.hhs-btn-ghost {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.hhs-blog-list-panel {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.hhs-list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hhs-list-toolbar h2 {
+  margin: 0;
+}
+
+.hhs-list-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hhs-list-filters input,
+.hhs-list-filters select {
+  width: auto;
+  min-width: 160px;
+}
+
+.hhs-blog-table-wrap {
+  overflow-x: auto;
+}
+
+.hhs-blog-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.hhs-blog-table th,
+.hhs-blog-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.hhs-blog-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.hhs-blog-row-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hhs-blog-row-title img {
+  width: 52px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.hhs-blog-row-title strong {
+  display: block;
+  color: #0f172a;
+}
+
+.hhs-blog-row-title small {
+  color: #64748b;
+}
+
+.hhs-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.hhs-badge.source-manual {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.hhs-badge.source-ai_writer {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.hhs-badge.source-ai_auto_daily {
+  background: #cffafe;
+  color: #0e7490;
+}
+
+.hhs-badge.status-published {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.hhs-badge.status-draft {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.hhs-row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.hhs-row-actions button {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hhs-row-actions button.is-danger {
+  border-color: #fecaca;
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.hhs-blog-empty {
+  color: #64748b;
+  padding: 20px 0;
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .hhs-blog-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hhs-blog-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hhs-blog-admin {
+    padding: 18px;
+  }
+
+  .hhs-form-row-2,
+  .hhs-form-row-3 {
+    grid-template-columns: 1fr;
+  }
+}

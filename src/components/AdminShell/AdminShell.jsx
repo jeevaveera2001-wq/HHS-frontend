@@ -83,6 +83,20 @@ const ALL_NAV_ITEMS = [
     path: "/super-admin/staff",
     roles: ["super_admin", "operations_manager"],
   },
+  {
+    icon: "article",
+    title: "Blogs & AI Writer",
+    path: "/super-admin/blogs",
+    roles: [
+      "super_admin",
+      "admin",
+      "operations_manager",
+      "property_admin",
+      "booking_manager",
+      "finance_manager",
+      "support",
+    ],
+  },
 ];
 
 function getInitials(name) {

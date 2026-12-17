@@ -231,6 +231,12 @@ const EnquiryManagement = lazy(() =>
   )
 );
 
+const BlogManagement = lazy(() =>
+  import(
+    "../pages/SuperAdmin/BlogManagement"
+  )
+);
+
 const StaffManagement = lazy(() =>
   import(
     "../pages/SuperAdmin/StaffManagement"
@@ -918,6 +924,24 @@ function AppRoutes() {
               "admin",
               "operations_manager",
               "super_admin",
+            ]
+          )}
+        />
+
+        {/* Blogs & AI Writer management */}
+
+        <Route
+          path="/super-admin/blogs"
+          element={createAdminElement(
+            BlogManagement,
+            [
+              "super_admin",
+              "admin",
+              "operations_manager",
+              "property_admin",
+              "booking_manager",
+              "finance_manager",
+              "support",
             ]
           )}
         />
