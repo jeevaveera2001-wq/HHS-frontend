@@ -1,0 +1,299 @@
+.hhs-featured-admin {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f4f8fb;
+  color: #102235;
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.hhs-featured-header {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hhs-featured-eyebrow {
+  color: #0891b2;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+}
+
+.hhs-featured-header h1 {
+  margin: 6px 0;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.hhs-featured-header p {
+  margin: 0;
+  color: #64748b;
+  max-width: 760px;
+}
+
+.hhs-featured-stats {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hhs-featured-stat {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.hhs-featured-stat span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.hhs-featured-stat strong {
+  font-size: 24px;
+  color: #0f172a;
+}
+
+.hhs-featured-panel {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.hhs-featured-panel-head,
+.hhs-featured-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hhs-featured-panel-head h2,
+.hhs-featured-toolbar h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.hhs-featured-panel-head p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.hhs-featured-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hhs-featured-pill.is-active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.hhs-featured-pill.is-paused {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.hhs-featured-pricing-form {
+  display: grid;
+  gap: 14px;
+}
+
+.hhs-featured-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hhs-featured-pricing-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.hhs-featured-pricing-form input[type="text"],
+.hhs-featured-pricing-form input[type="number"],
+.hhs-featured-filters input,
+.hhs-featured-filters select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.hhs-featured-pricing-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hhs-featured-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.hhs-featured-checkbox input {
+  width: auto !important;
+}
+
+.hhs-featured-save-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 20px;
+  background: #0891b2;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hhs-featured-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hhs-featured-filters input,
+.hhs-featured-filters select {
+  width: auto;
+  min-width: 210px;
+}
+
+.hhs-featured-table-wrap {
+  overflow-x: auto;
+}
+
+.hhs-featured-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.hhs-featured-table th,
+.hhs-featured-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.hhs-featured-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.hhs-featured-table td strong {
+  display: block;
+  color: #0f172a;
+}
+
+.hhs-featured-table td small {
+  display: block;
+  color: #64748b;
+}
+
+.hhs-fbadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.hhs-fbadge.is-live,
+.hhs-fbadge.pay-paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.hhs-fbadge.req-pending,
+.hhs-fbadge.pay-pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.hhs-fbadge.req-rejected,
+.hhs-fbadge.pay-failed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.hhs-fbadge.pay-unpaid,
+.hhs-fbadge.req-none {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.hhs-featured-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.hhs-featured-actions button {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hhs-featured-actions button.is-danger {
+  border-color: #fecaca;
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.hhs-featured-empty {
+  margin: 0;
+  color: #64748b;
+  padding: 16px 0;
+}
+
+@media (max-width: 1100px) {
+  .hhs-featured-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hhs-featured-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hhs-featured-admin {
+    padding: 18px;
+  }
+}

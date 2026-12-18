@@ -18,8 +18,14 @@ import useAuth from "../../hooks/useAuth";
 
 import {
   getMyProperties,
-  requestFeaturedSubscription,
 } from "../../services/propertyService";
+import {
+  createFeaturedOrder,
+  getFeaturedErrorMessage,
+  getFeaturedSettings,
+  verifyFeaturedPayment,
+} from "../../services/featuredService";
+import { loadRazorpayCheckout } from "../../utils/loadRazorpay";
 
 import {
   getOwnerBookings,
@@ -374,27 +380,98 @@ function OwnerDashboard() {
   }, [loadOwnerData]);
 
   const [featuredSubmittingId, setFeaturedSubmittingId] = useState("");
+  const [featuredPlan, setFeaturedPlan] = useState({
+    priceINR: 199,
+    billingPeriodDays: 30,
+    planName: "Monthly Featured Plan",
+    description: "Promote your approved stays at the top of Hogenakkal Home Stays.",
+    enabled: true,
+  });
 
-  const handleRequestFeatured = async (propertyId) => {
+  useEffect(() => {
+    getFeaturedSettings()
+      .then((data) => {
+        if (data?.settings) {
+          setFeaturedPlan({
+            priceINR: data.settings.priceINR ?? 199,
+            billingPeriodDays: data.settings.billingPeriodDays ?? 30,
+            planName: data.settings.planName || "Monthly Featured Plan",
+            description:
+              data.settings.description ||
+              "Promote your approved stays at the top of Hogenakkal Home Stays.",
+            enabled: Boolean(data.settings.enabled),
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleRequestFeatured = async (property) => {
+    const propertyId = property._id || property.id;
+    if (!propertyId) return;
+
     try {
       setFeaturedSubmittingId(propertyId);
-      const response = await requestFeaturedSubscription(
-        propertyId,
-        "Monthly Featured Plan (₹199/month)"
-      );
-      toast.success(
-        response?.message ||
-          "Featured request (₹199/month) submitted to Super Admin."
-      );
-      await loadOwnerData(false);
+      const sdkLoaded = await loadRazorpayCheckout();
+      if (!sdkLoaded || !window.Razorpay) {
+        toast.error("Unable to load Razorpay payment gateway. Please try again.");
+        return;
+      }
+
+      const orderData = await createFeaturedOrder(propertyId);
+      if (!orderData?.order?.id || !orderData?.keyId) {
+        toast.error("Failed to initialize Razorpay order.");
+        return;
+      }
+
+      const razorpay = new window.Razorpay({
+        key: orderData.keyId,
+        amount: orderData.order.amount,
+        currency: orderData.order.currency || "INR",
+        name: "Hogenakkal Home Stays",
+        description: `${orderData.planName || featuredPlan.planName} · ${property.title || "Property"}`,
+        order_id: orderData.order.id,
+        prefill: {
+          name: user?.fullName || "",
+          email: user?.email || "",
+          contact: user?.phone || "",
+        },
+        theme: { color: "#0891b2" },
+        handler: async (paymentResponse) => {
+          try {
+            const verified = await verifyFeaturedPayment({
+              propertyId,
+              razorpay_order_id: paymentResponse.razorpay_order_id,
+              razorpay_payment_id: paymentResponse.razorpay_payment_id,
+              razorpay_signature: paymentResponse.razorpay_signature,
+            });
+            toast.success(
+              verified?.message || "Payment verified! Your property is now Featured."
+            );
+            await loadOwnerData(false);
+          } catch (verifyErr) {
+            toast.error(getFeaturedErrorMessage(verifyErr));
+          } finally {
+            setFeaturedSubmittingId("");
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setFeaturedSubmittingId("");
+          },
+        },
+      });
+
+      razorpay.on("payment.failed", (failure) => {
+        toast.error(
+          failure?.error?.description || "Featured property payment failed."
+        );
+        setFeaturedSubmittingId("");
+      });
+
+      razorpay.open();
     } catch (error) {
-      toast.error(
-        getErrorMessage(
-          error,
-          "Unable to submit featured request."
-        )
-      );
-    } finally {
+      toast.error(getFeaturedErrorMessage(error));
       setFeaturedSubmittingId("");
     }
   };
@@ -1002,16 +1079,14 @@ function OwnerDashboard() {
                 <div className="owner-card-heading">
                   <div>
                     <h2>
-                      ★ Featured Properties (₹199/month)
+                      ★ Featured Properties (₹{featuredPlan.priceINR}/{featuredPlan.billingPeriodDays} days)
                     </h2>
 
-                    <p>
-                      Promote your approved stays at the top of Hogenakkal Home Stays.
-                    </p>
+                    <p>{featuredPlan.description}</p>
                   </div>
 
                   <span className="owner-featured-price-pill">
-                    ₹199 / month
+                    ₹{featuredPlan.priceINR} / {featuredPlan.billingPeriodDays}d
                   </span>
                 </div>
 
@@ -1019,7 +1094,10 @@ function OwnerDashboard() {
                   <div className="owner-empty-state">
                     <span>★</span>
                     <h3>No approved properties yet</h3>
-                    <p>Once your property is approved, you can request a ₹199/month Featured slot.</p>
+                    <p>
+                      Once your property is approved, you can pay ₹{featuredPlan.priceINR} via
+                      Razorpay to feature it for {featuredPlan.billingPeriodDays} days.
+                    </p>
                   </div>
                 ) : (
                   <div className="owner-property-list">
@@ -1028,7 +1106,7 @@ function OwnerDashboard() {
                       .map((property) => {
                         const id = property._id || property.id;
                         const reqStatus = property.featuredRequest?.status || "none";
-                        const isPending = reqStatus === "pending";
+                        const payStatus = property.featuredRequest?.paymentStatus || "unpaid";
                         const isFeatured = Boolean(property.isFeatured);
 
                         return (
@@ -1039,28 +1117,28 @@ function OwnerDashboard() {
                               <span>
                                 {isFeatured
                                   ? "Featured Active · Showcased at top"
-                                  : isPending
-                                  ? "Pending Super Admin Approval (₹199/mo)"
+                                  : payStatus === "pending"
+                                  ? `Payment pending · ₹${featuredPlan.priceINR} via Razorpay`
                                   : reqStatus === "rejected"
                                   ? "Request rejected · You can re-apply"
-                                  : "Standard listing · ₹199/mo to feature"}
+                                  : `Standard listing · ₹${featuredPlan.priceINR} for ${featuredPlan.billingPeriodDays} days`}
                               </span>
                             </div>
 
                             {isFeatured ? (
                               <span className="owner-property-status approved">★ Featured</span>
-                            ) : isPending ? (
-                              <span className="owner-property-status pending">Pending</span>
                             ) : (
                               <button
                                 type="button"
                                 className="owner-feature-request-btn"
-                                disabled={featuredSubmittingId === id}
-                                onClick={() => handleRequestFeatured(id)}
+                                disabled={!featuredPlan.enabled || featuredSubmittingId === id}
+                                onClick={() => handleRequestFeatured(property)}
                               >
                                 {featuredSubmittingId === id
-                                  ? "Sending..."
-                                  : "Request ₹199/mo"}
+                                  ? "Opening Razorpay..."
+                                  : featuredPlan.enabled
+                                  ? `Pay ₹${featuredPlan.priceINR} & Feature`
+                                  : "Paused"}
                               </button>
                             )}
                           </div>

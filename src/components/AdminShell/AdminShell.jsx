@@ -85,6 +85,12 @@ const ALL_NAV_ITEMS = [
     roles: ["super_admin", "operations_manager"],
   },
   {
+    icon: "star",
+    title: "Featured Properties",
+    path: "/super-admin/featured",
+    roles: ["super_admin", "admin", "operations_manager"],
+  },
+  {
     icon: "article",
     title: "Blogs & AI Writer",
     path: "/super-admin/blogs",

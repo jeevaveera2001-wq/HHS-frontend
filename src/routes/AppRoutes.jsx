@@ -237,6 +237,12 @@ const BlogManagement = lazy(() =>
   )
 );
 
+const FeaturedManagement = lazy(() =>
+  import(
+    "../pages/SuperAdmin/FeaturedManagement"
+  )
+);
+
 const StaffManagement = lazy(() =>
   import(
     "../pages/SuperAdmin/StaffManagement"
@@ -943,6 +949,16 @@ function AppRoutes() {
               "finance_manager",
               "support",
             ]
+          )}
+        />
+
+        {/* Featured Properties & Pricing */}
+
+        <Route
+          path="/super-admin/featured"
+          element={createAdminElement(
+            FeaturedManagement,
+            ["super_admin", "admin", "operations_manager"]
           )}
         />
 
