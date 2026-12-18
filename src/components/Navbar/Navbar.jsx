@@ -11,20 +11,11 @@ import {
 } from "react-router-dom";
 
 import useAuth from "../../hooks/useAuth";
+import { isStaffOrAdminRole } from "../../utils/getDashboardPath";
 
 import BrandLogo from "../BrandLogo/BrandLogo";
 
 import "./Navbar.css";
-
-const STAFF_ADMIN_ROLES = [
-  "super_admin",
-  "admin",
-  "operations_manager",
-  "property_admin",
-  "booking_manager",
-  "finance_manager",
-  "support",
-];
 
 const dashboardRoutes = {
   super_admin: "/super-admin",
@@ -62,7 +53,11 @@ function Navbar({ mobileOnly = false }) {
     "My Account";
 
   const role = user?.role;
-  const isStaffOrAdmin = STAFF_ADMIN_ROLES.includes(role);
+  const isStaffOrAdmin = isStaffOrAdminRole(role);
+
+  if (isStaffOrAdmin) {
+    return null;
+  }
 
   const dashboardPath =
     dashboardRoutes[role] ||

@@ -784,7 +784,7 @@ function AppRoutes() {
           path="/super-admin"
           element={createRoleElement(
             SuperAdminDashboard,
-            ["operations_manager", "super_admin"]
+            ["admin", "operations_manager", "super_admin"]
           )}
         />
 

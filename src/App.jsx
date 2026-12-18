@@ -7,7 +7,6 @@ import {
 } from "react-router-dom";
 
 import AppRoutes from "./routes/AppRoutes";
-import Navbar from "./components/Navbar/Navbar";
 
 const defaultMetadata = {
   title:
@@ -310,26 +309,8 @@ function App() {
     );
   }, [location.pathname]);
 
-  const isStandaloneDashboard = [
-    "/super-admin",
-    "/admin",
-    "/owner",
-    "/manager",
-    "/property-admin",
-    "/booking-admin",
-    "/finance",
-    "/support",
-    "/edit-property",
-    "/my-properties",
-  ].some(
-    (prefix) =>
-      location.pathname === prefix ||
-      location.pathname.startsWith(`${prefix}/`)
-  );
-
   return (
     <>
-      {isStandaloneDashboard && <Navbar mobileOnly />}
       <AppRoutes />
     </>
   );

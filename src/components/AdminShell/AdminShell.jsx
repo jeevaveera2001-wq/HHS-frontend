@@ -8,43 +8,43 @@ const ALL_NAV_ITEMS = [
     icon: "grid_view",
     title: "Dashboard",
     path: "/super-admin",
-    roles: ["super_admin", "operations_manager"],
+    roles: ["super_admin", "admin", "operations_manager"],
   },
   {
     icon: "group",
     title: "Users",
     path: "/super-admin/users",
-    roles: ["super_admin", "operations_manager", "property_admin", "support"],
+    roles: ["super_admin", "admin", "operations_manager", "property_admin", "support"],
   },
   {
     icon: "real_estate_agent",
     title: "Property Owners",
     path: "/super-admin/owners",
-    roles: ["super_admin", "operations_manager", "property_admin", "support"],
+    roles: ["super_admin", "admin", "operations_manager", "property_admin", "support"],
   },
   {
     icon: "assignment_ind",
     title: "Owner Requests",
     path: "/super-admin/owner-requests",
-    roles: ["super_admin", "operations_manager", "property_admin"],
+    roles: ["super_admin", "admin", "operations_manager", "property_admin"],
   },
   {
     icon: "apartment",
     title: "Properties",
     path: "/super-admin/properties",
-    roles: ["super_admin", "operations_manager", "property_admin"],
+    roles: ["super_admin", "admin", "operations_manager", "property_admin"],
   },
   {
     icon: "calendar_month",
     title: "Bookings",
     path: "/super-admin/bookings",
-    roles: ["super_admin", "operations_manager", "booking_manager"],
+    roles: ["super_admin", "admin", "operations_manager", "booking_manager"],
   },
   {
     icon: "star_rate",
     title: "Reviews",
     path: "/super-admin/reviews",
-    roles: ["super_admin", "operations_manager"],
+    roles: ["super_admin", "admin", "operations_manager"],
   },
   {
     icon: "support_agent",
@@ -52,6 +52,7 @@ const ALL_NAV_ITEMS = [
     path: "/support",
     roles: [
       "super_admin",
+      "admin",
       "operations_manager",
       "support",
       "property_admin",
@@ -63,19 +64,19 @@ const ALL_NAV_ITEMS = [
     icon: "mail",
     title: "Enquiries",
     path: "/super-admin/enquiries",
-    roles: ["super_admin", "operations_manager"],
+    roles: ["super_admin", "admin", "operations_manager"],
   },
   {
     icon: "account_balance_wallet",
     title: "Finance",
     path: "/finance",
-    roles: ["super_admin", "operations_manager", "finance_manager", "booking_manager"],
+    roles: ["super_admin", "admin", "operations_manager", "finance_manager", "booking_manager"],
   },
   {
     icon: "account_balance",
     title: "Payout Accounts",
     path: "/finance/payout-accounts",
-    roles: ["super_admin", "operations_manager", "finance_manager"],
+    roles: ["super_admin", "admin", "operations_manager", "finance_manager"],
   },
   {
     icon: "badge",
@@ -137,13 +138,23 @@ function AdminShell({ children, badgeCounts = {} }) {
 
         <button
           type="button"
-          aria-label="Toggle navigation"
+          aria-label={mobileOpen ? "Close sidebar menu" : "Open sidebar menu"}
+          aria-expanded={mobileOpen}
           className="hhs-admin-mobile-toggle"
           onClick={() => setMobileOpen((prev) => !prev)}
         >
-          <span className="material-symbols-outlined" aria-hidden="true">
-            {mobileOpen ? "close" : "menu"}
-          </span>
+          {mobileOpen ? (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          ) : (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          )}
         </button>
       </div>
 

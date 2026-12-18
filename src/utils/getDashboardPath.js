@@ -2,8 +2,25 @@
    Role dashboard routes
 ===================================== */
 
+export const STAFF_ADMIN_ROLES = [
+  "super_admin",
+  "admin",
+  "operations_manager",
+  "property_admin",
+  "booking_manager",
+  "finance_manager",
+  "support",
+];
+
+export const isStaffOrAdminRole = (role) => {
+  return STAFF_ADMIN_ROLES.includes(normalizeRole(role));
+};
+
 const dashboardPaths = {
   super_admin:
+    "/super-admin",
+
+  admin:
     "/super-admin",
 
   operations_manager:
