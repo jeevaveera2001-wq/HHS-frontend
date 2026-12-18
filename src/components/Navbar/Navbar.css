@@ -455,6 +455,11 @@
     min-width: auto;
   }
 
+  .navbar-staff-admin .logo,
+  .navbar-staff-admin .nav-actions {
+    display: none;
+  }
+
   .mobile-bottom-nav {
     display: flex;
     position: fixed;

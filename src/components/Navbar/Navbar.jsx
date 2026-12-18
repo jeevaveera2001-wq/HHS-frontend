@@ -16,6 +16,16 @@ import BrandLogo from "../BrandLogo/BrandLogo";
 
 import "./Navbar.css";
 
+const STAFF_ADMIN_ROLES = [
+  "super_admin",
+  "admin",
+  "operations_manager",
+  "property_admin",
+  "booking_manager",
+  "finance_manager",
+  "support",
+];
+
 const dashboardRoutes = {
   super_admin: "/super-admin",
   operations_manager: "/super-admin",
@@ -52,6 +62,7 @@ function Navbar({ mobileOnly = false }) {
     "My Account";
 
   const role = user?.role;
+  const isStaffOrAdmin = STAFF_ADMIN_ROLES.includes(role);
 
   const dashboardPath =
     dashboardRoutes[role] ||
@@ -154,7 +165,7 @@ function Navbar({ mobileOnly = false }) {
 
   return (
     <>
-      <nav className={`navbar${mobileOnly ? " navbar-mobile-only" : ""}`}>
+      <nav className={`navbar${mobileOnly ? " navbar-mobile-only" : ""}${isStaffOrAdmin ? " navbar-staff-admin" : ""}`}>
       <BrandLogo
         to="/"
         variant="navbar"
