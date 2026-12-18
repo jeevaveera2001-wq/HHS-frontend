@@ -1,0 +1,133 @@
+.hhs-owner-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #0f172a;
+  color: #ffffff;
+  border-bottom: 1px solid #1e293b;
+}
+
+.hhs-owner-topbar.is-always-visible {
+  display: flex;
+}
+
+@media (max-width: 850px) {
+  .hhs-owner-topbar {
+    display: flex;
+  }
+}
+
+.hhs-owner-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.hhs-owner-topbar-brand > div {
+  display: grid;
+  line-height: 1.2;
+}
+
+.hhs-owner-topbar-brand strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.hhs-owner-topbar-brand small {
+  font-size: 12px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hhs-owner-topbar-logo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.hhs-owner-menu-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hhs-owner-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hhs-owner-menu-btn:hover {
+  background: #334155;
+}
+
+.hhs-owner-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 230px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+  display: grid;
+  gap: 4px;
+  z-index: 120;
+}
+
+.hhs-owner-dropdown-item {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hhs-owner-dropdown-item:hover {
+  background: #f1f5f9;
+}
+
+.hhs-owner-dropdown-item.is-active {
+  background: #ecfeff;
+  color: #0e7490;
+  font-weight: 800;
+}
+
+.hhs-owner-dropdown-logout {
+  margin-top: 4px;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  background: transparent;
+  color: #dc2626;
+  padding: 10px 12px 8px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 0 0 9px 9px;
+}
+
+.hhs-owner-dropdown-logout:hover {
+  background: #fef2f2;
+}

@@ -13,6 +13,7 @@ import {
 import { toast } from "react-toastify";
 
 import useAuth from "../../hooks/useAuth";
+import OwnerTopBar from "../../components/OwnerTopBar/OwnerTopBar";
 
 import {
   getMyProperties,
@@ -134,6 +135,7 @@ function OwnerProperties() {
 
   return (
     <main className="owner-properties-page">
+      <OwnerTopBar alwaysShow />
       <header className="owner-properties-header">
         <div>
           <Link className="owner-properties-back" to="/owner">

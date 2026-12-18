@@ -14,6 +14,7 @@ import {
 } from "react-toastify";
 
 import useAuth from "../../hooks/useAuth";
+import OwnerTopBar from "../../components/OwnerTopBar/OwnerTopBar";
 
 import {
   deleteReview,
@@ -574,6 +575,7 @@ function ReviewManagement() {
 
   return (
     <main className="review-management-page">
+      {user?.role === "owner" && <OwnerTopBar alwaysShow />}
       <header className="review-management-header">
         <div>
           <Link

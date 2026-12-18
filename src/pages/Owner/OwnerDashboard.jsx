@@ -13,6 +13,7 @@ import {
 import { toast } from "react-toastify";
 
 import BrandLogo from "../../components/BrandLogo/BrandLogo";
+import OwnerTopBar from "../../components/OwnerTopBar/OwnerTopBar";
 import useAuth from "../../hooks/useAuth";
 
 import {
@@ -711,6 +712,7 @@ function OwnerDashboard() {
       </aside>
 
       <section className="owner-main-content">
+        <OwnerTopBar />
         <header className="owner-dashboard-header">
           <div>
             <span>

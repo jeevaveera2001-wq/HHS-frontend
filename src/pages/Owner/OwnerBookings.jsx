@@ -13,6 +13,7 @@ import {
 import { toast } from "react-toastify";
 
 import useAuth from "../../hooks/useAuth";
+import OwnerTopBar from "../../components/OwnerTopBar/OwnerTopBar";
 
 import {
   cancelBooking,
@@ -716,6 +717,7 @@ function OwnerBookings() {
 
   return (
     <main className="owner-bookings-page">
+      <OwnerTopBar alwaysShow />
       <header className="owner-bookings-header">
         <div>
           <Link

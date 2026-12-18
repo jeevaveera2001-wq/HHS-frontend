@@ -823,8 +823,7 @@
   }
 
   .owner-sidebar {
-    height: auto;
-    position: static;
+    display: none;
   }
 
   .owner-navigation {

@@ -13,6 +13,7 @@ import {
 import { toast } from "react-toastify";
 
 import useAuth from "../../hooks/useAuth";
+import OwnerTopBar from "../../components/OwnerTopBar/OwnerTopBar";
 
 import {
   disableMyPayoutAccount,
@@ -769,6 +770,7 @@ function OwnerPayoutSettings() {
 
   return (
     <main className="owner-payout-page">
+      <OwnerTopBar alwaysShow />
       <header className="owner-payout-header">
         <div>
           <Link to="/owner">
