@@ -458,13 +458,6 @@ const CHENNAI_AND_STAYS_TOPICS = [
       "Explore quiet stays along the Wodapatti and Dharmapuri approach roads—ideal when main falls properties sell out on long weekends.",
   },
   {
-    id: "ota-resorts-comparison-guide",
-    tag: "Stays & Resorts",
-    title: "Hogenakkal Resorts Guide: CS Resort River Point vs Homestays",
-    content:
-      "Deciding between full-service river-point resorts and cozy local homestays? Compare amenities, group space, and direct booking perks.",
-  },
-  {
     id: "ota-last-minute-booking-tips",
     tag: "Experiences & Food",
     title: "Weekend Hogenakkal Room Booking: Beat Sold-Out OTA Rates",
