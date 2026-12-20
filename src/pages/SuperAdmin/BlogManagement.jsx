@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useAuth from "../../hooks/useAuth";
 import {
+  cleanupOldAiBlogs,
   createManualBlog,
   deleteManagedBlog,
   generateAiBlog,
@@ -32,20 +33,20 @@ const QUICK_TOPICS = [
 
 const PRESET_IMAGES = [
   {
-    label: "Hogenakkal Falls",
-    url: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=900",
+    label: "Hogenakkal Falls View",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Hogenakkal_2.jpg/960px-Hogenakkal_2.jpg",
   },
   {
-    label: "River & Nature",
-    url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900",
+    label: "Hogenakkal Gorge",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Hogenakkal_3.jpg/960px-Hogenakkal_3.jpg",
   },
   {
-    label: "Resort Cottage",
-    url: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=900",
+    label: "Hogenakkal Area View",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Hogenakkal_Falls%2C_area_view.JPG/960px-Hogenakkal_Falls%2C_area_view.JPG",
   },
   {
-    label: "Forest Retreat",
-    url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900",
+    label: "Main Falls Rapids",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Hogenakkal_Falls.jpg/960px-Hogenakkal_Falls.jpg",
   },
 ];
 
@@ -92,12 +93,15 @@ function BlogManagement() {
   const [savingBlog, setSavingBlog] = useState(false);
 
   // AI Writer state
-  const [aiTopic, setAiTopic] = useState(QUICK_TOPICS[0]);
+  const [aiTopic, setAiTopic] = useState(
+    () => QUICK_TOPICS[Math.floor(Math.random() * QUICK_TOPICS.length)]
+  );
   const [aiTone, setAiTone] = useState("Warm, relaxing & practical");
   const [aiAudience, setAiAudience] = useState(
     "Bangalore IT professionals, families & weekend travelers looking for tension relief and tours"
   );
   const [aiGenerating, setAiGenerating] = useState(false);
+  const [cleaningOldAi, setCleaningOldAi] = useState(false);
 
   // Daily AI Automation state
   const [automation, setAutomation] = useState({
@@ -219,7 +223,12 @@ function BlogManagement() {
       });
 
       if (saveImmediately) {
-        toast.success("AI blog generated and published!");
+        toast.success("AI blog generated with a unique natural image and published!");
+        const nextTopics = QUICK_TOPICS.filter((t) => t !== aiTopic);
+        setAiTopic(
+          nextTopics[Math.floor(Math.random() * nextTopics.length)] ||
+            `Hogenakkal Weekend Stress Relief (${new Date().toLocaleDateString("en-IN")})`
+        );
         await loadBlogs();
       } else if (data?.draft) {
         setEditingId(null);
@@ -237,7 +246,7 @@ function BlogManagement() {
           status: "published",
           sourceType: "ai_writer",
         });
-        toast.success("AI draft loaded into the editor—review and publish!");
+        toast.success("Unique AI draft & natural image loaded into the editor!");
       }
     } catch (error) {
       toast.error(getBlogErrorMessage(error));
@@ -331,6 +340,26 @@ function BlogManagement() {
     }
   };
 
+  const handleCleanupOldAi = async () => {
+    if (
+      !window.confirm(
+        "Remove all existing AI-generated and stock-image blog posts so only natural-image blogs remain?"
+      )
+    ) {
+      return;
+    }
+    try {
+      setCleaningOldAi(true);
+      const data = await cleanupOldAiBlogs();
+      toast.success(data?.message || "Old AI-image blogs removed.");
+      await loadBlogs();
+    } catch (error) {
+      toast.error(getBlogErrorMessage(error));
+    } finally {
+      setCleaningOldAi(false);
+    }
+  };
+
   return (
     <div className="hhs-blog-admin">
       <header className="hhs-blog-admin-header">
@@ -342,18 +371,28 @@ function BlogManagement() {
           <p>
             Single workspace for Super Admins, Admins, Operations Managers, and
             all Staff to publish Hogenakkal &amp; Bangalore stress-relief travel
-            blogs manually or via daily AI fetch automation.
+            blogs manually or via daily AI fetch automation with natural imagery.
           </p>
         </div>
 
-        <button
-          type="button"
-          className="hhs-btn-primary"
-          onClick={handleRunAutomationNow}
-          disabled={runningAutoNow}
-        >
-          {runningAutoNow ? "Running AI Fetch..." : "AI Fetch & Post Now"}
-        </button>
+        <div className="hhs-panel-actions">
+          <button
+            type="button"
+            className="hhs-btn-ghost"
+            onClick={handleCleanupOldAi}
+            disabled={cleaningOldAi}
+          >
+            {cleaningOldAi ? "Removing..." : "Remove Old AI-Image Blogs"}
+          </button>
+          <button
+            type="button"
+            className="hhs-btn-primary"
+            onClick={handleRunAutomationNow}
+            disabled={runningAutoNow}
+          >
+            {runningAutoNow ? "Running AI Fetch..." : "AI Fetch & Post Now"}
+          </button>
+        </div>
       </header>
 
       {/* Summary Stats */}

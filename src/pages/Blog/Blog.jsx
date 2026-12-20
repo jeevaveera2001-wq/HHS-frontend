@@ -50,11 +50,13 @@ function Blog() {
     const seenIds = new Set();
     const seenTitles = new Set();
     const seenSnippets = new Set();
+    const seenImages = new Set();
     const combined = [];
 
     for (const post of [...livePosts, ...BLOG_POSTS]) {
       const idKey = String(post.id || "").trim().toLowerCase();
       const titleKey = String(post.title || "").trim().toLowerCase();
+      const imageKey = String(post.image || "").trim().toLowerCase();
       const snippetKey = String(post.content || "")
         .replace(/\s+/g, " ")
         .trim()
@@ -65,10 +67,12 @@ function Blog() {
       if (idKey && seenIds.has(idKey)) continue;
       if (seenTitles.has(titleKey)) continue;
       if (snippetKey && seenSnippets.has(snippetKey)) continue;
+      if (imageKey && seenImages.has(imageKey)) continue;
 
       if (idKey) seenIds.add(idKey);
       seenTitles.add(titleKey);
       if (snippetKey) seenSnippets.add(snippetKey);
+      if (imageKey) seenImages.add(imageKey);
       combined.push(post);
     }
 

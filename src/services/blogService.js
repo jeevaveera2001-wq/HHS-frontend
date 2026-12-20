@@ -67,3 +67,8 @@ export const runBlogAutomationNow = async () => {
   );
   return response.data;
 };
+
+export const cleanupOldAiBlogs = async () => {
+  const response = await apiClient.delete(`${BLOGS_URL}/manage/cleanup-ai`);
+  return response.data;
+};
