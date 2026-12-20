@@ -15,13 +15,13 @@ const BLOG_CATEGORIES = [
 ];
 
 function Blog() {
-  const [activePost, setActivePost] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [livePosts, setLivePosts] = useState([]);
+  const [loadedFromApi, setLoadedFromApi] = useState(false);
 
   useEffect(() => {
     let active = true;
-    getPublicBlogs({ limit: 50 })
+    getPublicBlogs({ limit: 200 })
       .then((data) => {
         if (!active) return;
         const rows = Array.isArray(data?.blogs) ? data.blogs : [];
@@ -36,9 +36,10 @@ function Blog() {
             excerpt: post.excerpt,
           }))
         );
+        setLoadedFromApi(true);
       })
       .catch(() => {
-        // Fallback silently to static guides if backend is offline
+        if (active) setLoadedFromApi(false);
       });
 
     return () => {
@@ -47,13 +48,15 @@ function Blog() {
   }, []);
 
   const allPosts = useMemo(() => {
+    const sourcePosts =
+      loadedFromApi && livePosts.length > 0 ? livePosts : BLOG_POSTS;
     const seenIds = new Set();
     const seenTitles = new Set();
     const seenSnippets = new Set();
     const seenImages = new Set();
     const combined = [];
 
-    for (const post of [...livePosts, ...BLOG_POSTS]) {
+    for (const post of sourcePosts) {
       const idKey = String(post.id || "").trim().toLowerCase();
       const titleKey = String(post.title || "").trim().toLowerCase();
       const imageKey = String(post.image || "").trim().toLowerCase();
@@ -77,7 +80,7 @@ function Blog() {
     }
 
     return combined;
-  }, [livePosts]);
+  }, [livePosts, loadedFromApi]);
 
   const filteredPosts = useMemo(() => {
     if (selectedCategory === "All") return allPosts;
@@ -113,15 +116,11 @@ function Blog() {
 
       <section className="blog-grid">
         {filteredPosts.map((post) => (
-          <article
+          <Link
             key={post.id}
+            to={`/blog/${post.id}`}
             className="blog-card"
-            onClick={() => setActivePost(post)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") setActivePost(post);
-            }}
+            style={{ textDecoration: "none", color: "inherit" }}
           >
             <div className="blog-card-image">
               <img src={post.image} alt={post.title} loading="lazy" />
@@ -130,44 +129,9 @@ function Blog() {
             <div className="blog-card-body">
               <h2>{post.title}</h2>
             </div>
-          </article>
+          </Link>
         ))}
       </section>
-
-      {activePost && (
-        <div
-          className="blog-modal-backdrop"
-          onClick={() => setActivePost(null)}
-          role="presentation"
-        >
-          <article
-            className="blog-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img src={activePost.image} alt={activePost.title} />
-            <div className="blog-modal-content">
-              <div className="blog-card-meta">
-                <span className="blog-tag">{activePost.tag}</span>
-                <span className="blog-read-time">{activePost.readTime}</span>
-              </div>
-              <h2>{activePost.title}</h2>
-              <p style={{ whiteSpace: "pre-line" }}>{activePost.content}</p>
-              <div className="blog-modal-actions">
-                <Link to="/explore" className="blog-cta">
-                  Explore Stays →
-                </Link>
-                <button
-                  type="button"
-                  className="blog-close-btn"
-                  onClick={() => setActivePost(null)}
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </article>
-        </div>
-      )}
     </main>
   );
 }

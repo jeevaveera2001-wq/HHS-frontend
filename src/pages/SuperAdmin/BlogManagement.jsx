@@ -129,7 +129,7 @@ function BlogManagement() {
         status: statusFilter,
         sourceType: sourceFilter,
         category: categoryFilter,
-        limit: 50,
+        limit: 200,
       });
 
       setBlogs(Array.isArray(data?.blogs) ? data.blogs : []);

@@ -19,6 +19,11 @@ export const getPublicBlogs = async (params = {}) => {
   return response.data;
 };
 
+export const getPublicBlogBySlug = async (slugOrId) => {
+  const response = await apiClient.get(`${BLOGS_URL}/${slugOrId}`);
+  return response.data;
+};
+
 /* =====================================
    Staff / Admin blog management APIs
 ===================================== */
