@@ -102,6 +102,7 @@ function BlogManagement() {
   );
   const [aiGenerating, setAiGenerating] = useState(false);
   const [cleaningOldAi, setCleaningOldAi] = useState(false);
+  const [sessionAvoidTitles, setSessionAvoidTitles] = useState([]);
 
   // Daily AI Automation state
   const [automation, setAutomation] = useState({
@@ -220,7 +221,15 @@ function BlogManagement() {
         keywords: form.keywords,
         saveImmediately,
         status: "published",
+        avoidTitles: sessionAvoidTitles,
       });
+
+      const generatedTitle = data?.draft?.title || data?.blog?.title;
+      if (generatedTitle) {
+        setSessionAvoidTitles((prev) =>
+          prev.includes(generatedTitle) ? prev : [...prev, generatedTitle]
+        );
+      }
 
       if (saveImmediately) {
         toast.success("AI blog generated with a unique natural image and published!");
