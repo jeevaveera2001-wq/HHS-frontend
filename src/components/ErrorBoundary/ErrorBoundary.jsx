@@ -2,9 +2,7 @@ import {
   Component,
 } from "react";
 
-import BrandLogo from "../BrandLogo/BrandLogo";
-
-import "./ErrorBoundary.css";
+import ServerDownError from "../ServerDownError/ServerDownError";
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -53,69 +51,11 @@ class ErrorBoundary extends Component {
   };
 
   render() {
-    if (
-      this.state.hasError
-    ) {
-      const isChunkError =
-        /chunk|dynamically imported module|failed to fetch/i.test(
-          this.state.errorMessage
-        );
-
+    if (this.state.hasError) {
       return (
-        <main className="hhs-error-boundary">
-          <section className="hhs-error-card">
-            <BrandLogo
-              className="hhs-error-logo"
-              to="/"
-            />
-
-            <span className="hhs-error-eyebrow">
-              HHS recovery centre
-            </span>
-
-            <h1>
-              {isChunkError
-                ? "An update is available"
-                : "Something went wrong"}
-            </h1>
-
-            <p>
-              {isChunkError
-                ? "The website has been updated while this page was open. Reload the page to continue with the latest version."
-                : "We could not display this page correctly. Your account and booking information have not been changed."}
-            </p>
-
-            <div className="hhs-error-actions">
-              <button
-                type="button"
-                onClick={
-                  this.handleReload
-                }
-              >
-                Reload Page
-              </button>
-
-              <button
-                type="button"
-                className="secondary"
-                onClick={
-                  this.handleReturnHome
-                }
-              >
-                Return Home
-              </button>
-            </div>
-
-            <small>
-              If this problem continues,
-              contact{" "}
-
-              <a href="mailto:hogenakkalhomestays@gmail.com">
-                hogenakkalhomestays@gmail.com
-              </a>
-            </small>
-          </section>
-        </main>
+        <ServerDownError
+          onRetry={this.handleReload}
+        />
       );
     }
 

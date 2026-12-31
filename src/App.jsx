@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useState,
 } from "react";
 
 import {
@@ -7,6 +8,7 @@ import {
 } from "react-router-dom";
 
 import AppRoutes from "./routes/AppRoutes";
+import ServerDownError from "./components/ServerDownError/ServerDownError";
 
 const defaultMetadata = {
   title:
@@ -240,6 +242,17 @@ const getPageMetadata = (
 function App() {
   const location =
     useLocation();
+  const [serverDownOpen, setServerDownOpen] = useState(false);
+
+  useEffect(() => {
+    const handleServerDown = () => {
+      setServerDownOpen(true);
+    };
+    window.addEventListener("hhs:server-down", handleServerDown);
+    return () => {
+      window.removeEventListener("hhs:server-down", handleServerDown);
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo({
@@ -312,6 +325,12 @@ function App() {
   return (
     <>
       <AppRoutes />
+      {serverDownOpen && (
+        <ServerDownError
+          isModal
+          onClose={() => setServerDownOpen(false)}
+        />
+      )}
     </>
   );
 }

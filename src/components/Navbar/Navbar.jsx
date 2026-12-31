@@ -314,24 +314,26 @@ function Navbar({ mobileOnly = false }) {
       </div>
     </nav>
 
-    {/* Mobile Bottom Navigation */}
-    <div className="mobile-bottom-nav" aria-label="Mobile navigation">
-      <Link to="/" className={location.pathname === "/" ? "active" : ""}>
-        Home
-      </Link>
-      <Link to="/explore" className={location.pathname === "/explore" ? "active" : ""}>
-        Explore
-      </Link>
-      <Link to="/about" className={location.pathname === "/about" ? "active" : ""}>
-        About
-      </Link>
-      <Link to="/contact" className={location.pathname === "/contact" ? "active" : ""}>
-        Contact
-      </Link>
-      <Link to="/blog" className={location.pathname === "/blog" ? "active" : ""}>
-        Blog
-      </Link>
-    </div>
+    {/* Mobile Bottom Navigation (hidden on property details pages) */}
+    {!location.pathname.startsWith("/property/") && (
+      <div className="mobile-bottom-nav" aria-label="Mobile navigation">
+        <Link to="/" className={location.pathname === "/" ? "active" : ""}>
+          Home
+        </Link>
+        <Link to="/explore" className={location.pathname === "/explore" ? "active" : ""}>
+          Explore
+        </Link>
+        <Link to="/about" className={location.pathname === "/about" ? "active" : ""}>
+          About
+        </Link>
+        <Link to="/contact" className={location.pathname === "/contact" ? "active" : ""}>
+          Contact
+        </Link>
+        <Link to="/blog" className={location.pathname === "/blog" ? "active" : ""}>
+          Blog
+        </Link>
+      </div>
+    )}
     </>
   );
 }

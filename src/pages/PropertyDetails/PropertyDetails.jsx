@@ -40,8 +40,51 @@ import {
 } from "../../services/savedPropertyService";
 
 import RazorpayPaymentButton from "../../components/RazorpayPaymentButton/RazorpayPaymentButton";
+import ServerDownError from "../../components/ServerDownError/ServerDownError";
 import { getGoogleMapsUrl, getEmbedMapUrl } from "../../utils/mapUtils";
 import "./PropertyDetails.css";
+
+const AMENITY_CATEGORY_RULES = [
+  {
+    category: "Essentials & Comfort",
+    keywords: ["wifi", "wi-fi", "ac", "air condition", "fan", "power", "backup", "hot water", "geyser", "tv", "towel", "linen", "bed", "wardrobe", "iron"],
+  },
+  {
+    category: "Outdoor & Views",
+    keywords: ["river", "waterfall", "falls", "view", "balcony", "garden", "lawn", "campfire", "bonfire", "parking", "pool", "gazebo", "terrace", "patio"],
+  },
+  {
+    category: "Dining & Kitchen",
+    keywords: ["kitchen", "breakfast", "meal", "food", "dining", "fish", "bbq", "barbecue", "fridge", "refrigerator", "kettle", "tea", "coffee"],
+  },
+  {
+    category: "Safety & Services",
+    keywords: ["cctv", "security", "first aid", "caretaker", "room service", "housekeeping", "check-in", "fire", "locker"],
+  },
+];
+
+const groupAmenitiesByCategory = (amenities = []) => {
+  const buckets = new Map();
+  for (const rule of AMENITY_CATEGORY_RULES) {
+    buckets.set(rule.category, []);
+  }
+  buckets.set("Other Amenities", []);
+
+  for (const raw of amenities) {
+    const item = String(raw || "").trim();
+    if (!item) continue;
+    const lower = item.toLowerCase();
+    const matched = AMENITY_CATEGORY_RULES.find((rule) =>
+      rule.keywords.some((kw) => lower.includes(kw))
+    );
+    const key = matched ? matched.category : "Other Amenities";
+    buckets.get(key).push(item);
+  }
+
+  return [...buckets.entries()]
+    .filter(([, items]) => items.length > 0)
+    .map(([category, items]) => ({ category, items }));
+};
 
 /* =====================================
    Date helpers
@@ -261,6 +304,9 @@ function PropertyDetails() {
     error,
     setError,
   ] = useState("");
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [touchStartX, setTouchStartX] = useState(null);
+  const [amenitiesExpanded, setAmenitiesExpanded] = useState(false);
 
   const [
     checkingAvailability,
@@ -1715,37 +1761,78 @@ function PropertyDetails() {
     !property
   ) {
     return (
-      <main className="property-details-state">
-        <span>
-          🏨
-        </span>
-
-        <h1>
-          Property unavailable
-        </h1>
-
-        <p>
-          {error ||
-            "This property could not be found."}
-        </p>
-
-        <Link to="/explore">
-          Explore other stays
-        </Link>
-      </main>
+      <ServerDownError
+        onRetry={() => window.location.reload()}
+      />
     );
   }
 
   const coverImage =
     getCoverImage();
 
+  const slideImages =
+    Array.isArray(property.images) && property.images.length > 0
+      ? property.images.map((img) => img?.url).filter(Boolean)
+      : coverImage
+      ? [coverImage]
+      : [];
+
+  const totalSlides = slideImages.length;
+  const safeSlideIndex =
+    totalSlides > 0 ? activeSlide % totalSlides : 0;
+
+  const handlePrevSlide = () => {
+    if (totalSlides <= 1) return;
+    setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  };
+
+  const handleNextSlide = () => {
+    if (totalSlides <= 1) return;
+    setActiveSlide((prev) => (prev + 1) % totalSlides);
+  };
+
+  const handleTouchStart = (e) => {
+    setTouchStartX(e.touches?.[0]?.clientX ?? null);
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX === null || totalSlides <= 1) return;
+    const endX = e.changedTouches?.[0]?.clientX ?? touchStartX;
+    const diff = touchStartX - endX;
+    if (diff > 40) handleNextSlide();
+    else if (diff < -40) handlePrevSlide();
+    setTouchStartX(null);
+  };
+
+  const totalReviewsCount = Number(
+    property.totalReviews ?? property.reviewCount ?? reviews.length ?? 0
+  );
+  const numericRating = Number(
+    property.rating ?? property.averageRating ?? 0
+  );
+  const groupedAmenities = groupAmenitiesByCategory(property.amenities || []);
+  const visibleAmenityGroups = amenitiesExpanded
+    ? groupedAmenities
+    : groupedAmenities.slice(0, 2);
+
+  const scrollToBookingPanel = () => {
+    const el = document.getElementById("booking-panel");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <main className="property-details-page">
       {/* =================================
-          Property hero
+          Property hero & image slider
       ================================= */}
 
-      <section className="property-details-hero">
+      <section
+        className="property-details-hero"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <Link
           className="property-details-back"
           to="/explore"
@@ -1800,19 +1887,50 @@ function PropertyDetails() {
           </button>
         )}
 
-        {coverImage ? (
+        {totalSlides > 0 ? (
           <img
-            src={
-              coverImage
-            }
-            alt={
-              property.title
-            }
+            src={slideImages[safeSlideIndex]}
+            alt={`${property.title} (${safeSlideIndex + 1} of ${totalSlides})`}
           />
         ) : (
           <div className="property-details-placeholder">
             HHS
           </div>
+        )}
+
+        {totalSlides > 1 && (
+          <>
+            <button
+              type="button"
+              className="property-slide-arrow is-prev"
+              onClick={handlePrevSlide}
+              aria-label="Previous image"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="property-slide-arrow is-next"
+              onClick={handleNextSlide}
+              aria-label="Next image"
+            >
+              ›
+            </button>
+            <div className="property-slide-counter">
+              {safeSlideIndex + 1} / {totalSlides}
+            </div>
+            <div className="property-slide-dots" role="tablist" aria-label="Property images">
+              {slideImages.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`View image ${idx + 1}`}
+                  className={`property-slide-dot${idx === safeSlideIndex ? " is-active" : ""}`}
+                  onClick={() => setActiveSlide(idx)}
+                />
+              ))}
+            </div>
+          </>
         )}
 
         <div className="property-details-overlay" />
@@ -1836,17 +1954,26 @@ function PropertyDetails() {
             {property.title}
           </h1>
 
-          <p>
-            📍{" "}
-            {property.location
-              ?.address}
-            ,{" "}
-            {property.location
-              ?.city}
-            ,{" "}
-            {property.location
-              ?.district}
-          </p>
+          <div className="property-hero-subrow">
+            <p>
+              📍{" "}
+              {property.location
+                ?.address}
+              ,{" "}
+              {property.location
+                ?.city}
+              ,{" "}
+              {property.location
+                ?.district}
+            </p>
+
+            {totalReviewsCount > 0 && (
+              <span className="property-hero-rating-badge">
+                ⭐ {numericRating.toFixed(1)} · {totalReviewsCount}{" "}
+                {totalReviewsCount === 1 ? "review" : "reviews"}
+              </span>
+            )}
+          </div>
         </div>
       </section>
 
@@ -1917,19 +2044,17 @@ function PropertyDetails() {
               </strong>
             </div>
 
-            <div>
-              <span>
-                Rating
-              </span>
+            {totalReviewsCount > 0 && (
+              <div>
+                <span>
+                  Reviews
+                </span>
 
-              <strong>
-                ⭐{" "}
-                {formatRating(
-                  property.rating ??
-                    property.averageRating
-                )}
-              </strong>
-            </div>
+                <strong>
+                  ⭐ {formatRating(numericRating)} ({totalReviewsCount})
+                </strong>
+              </div>
+            )}
           </div>
 
           <article className="property-details-card">
@@ -1945,65 +2070,37 @@ function PropertyDetails() {
           </article>
 
           <article className="property-details-card">
-            <h2>
-              Hosted by
-            </h2>
-
-            <div className="property-owner-card">
-              <div className="property-owner-avatar">
-                {(
-                  property.owner
-                    ?.fullName ||
-                  "H"
-                )
-                  .trim()
-                  .charAt(0)
-                  .toUpperCase()}
-              </div>
-
-              <div>
-                <strong>
-                  {property.owner
-                    ?.fullName ||
-                    "HHS Property Partner"}
-                </strong>
-
-                <span>
-                  Verified Hogenakkal
-                  stay partner
-                </span>
-              </div>
+            <div className="amenities-card-header">
+              <h2>Amenities</h2>
+              {groupedAmenities.length > 2 && (
+                <button
+                  type="button"
+                  className="amenities-toggle-btn"
+                  onClick={() => setAmenitiesExpanded((prev) => !prev)}
+                >
+                  {amenitiesExpanded ? "Hide" : "More details"}
+                </button>
+              )}
             </div>
-          </article>
 
-          <article className="property-details-card">
-            <h2>
-              Amenities
-            </h2>
-
-            {property.amenities
-              ?.length ? (
-              <div className="property-amenities">
-                {property.amenities.map(
-                  (amenity) => (
-                    <span
-                      key={
-                        amenity
-                      }
-                    >
-                      ✓{" "}
-                      {
-                        amenity
-                      }
-                    </span>
-                  )
-                )}
+            {groupedAmenities.length > 0 ? (
+              <div className="amenities-category-list">
+                {visibleAmenityGroups.map((group) => (
+                  <div className="amenities-category-group" key={group.category}>
+                    <h3>{group.category}</h3>
+                    <div className="property-amenities">
+                      {(amenitiesExpanded
+                        ? group.items
+                        : group.items.slice(0, 6)
+                      ).map((amenity) => (
+                        <span key={amenity}>✓ {amenity}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : (
-              <p>
-                Amenities will be
-                updated soon.
-              </p>
+              <p>Amenities will be updated soon.</p>
             )}
           </article>
 
@@ -2097,7 +2194,7 @@ function PropertyDetails() {
           <section className="property-details-map-section">
             <div className="details-map-header">
               <div>
-                <h2>Where you’ll be</h2>
+                <h2>Explore the area</h2>
                 <p className="details-map-address">
                   📍 {property.location?.address}, {property.location?.city},{" "}
                   {property.location?.district}, {property.location?.state}{" "}
@@ -2671,7 +2768,7 @@ function PropertyDetails() {
             Booking and payment card
         ================================= */}
 
-        <aside className="booking-card">
+        <aside className="booking-card" id="booking-panel">
           <div className="booking-price">
             <div>
               {Number(
@@ -3231,6 +3328,23 @@ function PropertyDetails() {
             </form>
           )}
         </aside>
+      </div>
+
+      {/* Mobile Sticky Price & Check Availability Bar */}
+      <div className="mobile-property-cta-bar">
+        <div className="mobile-property-price">
+          <strong>
+            ₹{Number(property.pricePerNight || 0).toLocaleString("en-IN")}
+          </strong>
+          <span>/ night</span>
+        </div>
+        <button
+          type="button"
+          className="mobile-check-availability-btn"
+          onClick={scrollToBookingPanel}
+        >
+          Check Availability
+        </button>
       </div>
     </main>
   );

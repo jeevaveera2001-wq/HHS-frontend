@@ -181,6 +181,32 @@ apiClient.interceptors.response.use(
       );
     }
 
+    const isServerOrNetworkFailure = !error?.response || status >= 500;
+    if (isServerOrNetworkFailure && !error?.config?.suppressServerDown) {
+      let role = "customer";
+      try {
+        const storedUser = JSON.parse(
+          localStorage.getItem("user") || sessionStorage.getItem("user") || "null"
+        );
+        if (storedUser?.role) role = storedUser.role;
+      } catch {
+        role = "customer";
+      }
+      const isStaffOrAdmin = [
+        "super_admin",
+        "admin",
+        "operations_manager",
+        "property_admin",
+        "booking_manager",
+        "finance_manager",
+        "support",
+      ].includes(role);
+
+      if (!isStaffOrAdmin) {
+        window.dispatchEvent(new CustomEvent("hhs:server-down"));
+      }
+    }
+
     return Promise.reject(error);
   }
 );

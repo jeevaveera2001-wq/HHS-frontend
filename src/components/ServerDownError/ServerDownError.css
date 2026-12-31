@@ -1,0 +1,189 @@
+.hhs-server-down-page {
+  min-height: 100vh;
+  padding: 28px 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #ecfeff 100%);
+}
+
+.hhs-server-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.hhs-server-down-card {
+  width: min(100%, 480px);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 32px 26px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  animation: hhsCardPop 0.35s ease-out;
+}
+
+.hhs-server-anim {
+  position: relative;
+  width: 180px;
+  height: 140px;
+  display: grid;
+  place-items: center;
+}
+
+.hhs-server-pulse-ring {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.14);
+  animation: hhsPulseRing 2.2s ease-in-out infinite;
+}
+
+.hhs-server-svg {
+  position: relative;
+  width: 180px;
+  height: 140px;
+}
+
+.hhs-cloud-float {
+  animation: hhsCloudFloat 3s ease-in-out infinite;
+}
+
+.hhs-wave-1 {
+  animation: hhsWaveFade 1.4s ease-in-out infinite;
+}
+
+.hhs-wave-2 {
+  animation: hhsWaveFade 1.4s ease-in-out 0.35s infinite;
+}
+
+.hhs-led-blink-1 {
+  animation: hhsLedBlink 1s steps(2, start) infinite;
+}
+
+.hhs-led-blink-2 {
+  animation: hhsLedBlink 1.3s steps(2, start) 0.4s infinite;
+}
+
+.hhs-server-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.hhs-server-down-card h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+.hhs-server-down-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.hhs-server-actions {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.hhs-server-btn-primary,
+.hhs-server-btn-secondary,
+.hhs-server-btn-ghost {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hhs-server-btn-primary {
+  background: #0891b2;
+  color: #ffffff;
+}
+
+.hhs-server-btn-secondary {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.hhs-server-btn-ghost {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+@keyframes hhsCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hhsPulseRing {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.15;
+  }
+}
+
+@keyframes hhsCloudFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes hhsWaveFade {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hhsLedBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
