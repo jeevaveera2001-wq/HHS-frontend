@@ -1894,7 +1894,11 @@ function PropertyDetails() {
     Number(formData.numberOfGuests || 1) > effectiveMaxGuestsTotal;
 
   return (
-    <main className="property-details-page">
+    <main
+      className={`property-details-page${
+        mobileCheckoutOpen ? " is-mobile-checkout-active" : ""
+      }`}
+    >
       {/* =================================
           Property hero & image slider
       ================================= */}

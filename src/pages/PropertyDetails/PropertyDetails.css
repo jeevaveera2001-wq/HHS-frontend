@@ -2099,6 +2099,12 @@
 }
 
 @media (max-width: 760px) {
+  .property-details-page.is-mobile-checkout-active .property-details-hero,
+  .property-details-page.is-mobile-checkout-active .property-information,
+  .property-details-page.is-mobile-checkout-active .mobile-property-cta-bar {
+    display: none !important;
+  }
+
   .property-summary {
     display: none;
   }
