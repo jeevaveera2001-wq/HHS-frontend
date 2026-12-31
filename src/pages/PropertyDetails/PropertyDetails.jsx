@@ -3469,21 +3469,23 @@ function PropertyDetails() {
       </div>
 
       {/* Mobile Sticky Price & Check Availability Bar */}
-      <div className="mobile-property-cta-bar">
-        <div className="mobile-property-price">
-          <strong>
-            ₹{Number(property.pricePerNight || 0).toLocaleString("en-IN")}
-          </strong>
-          <span>/ night</span>
+      {!mobileCheckoutOpen && (
+        <div className="mobile-property-cta-bar">
+          <div className="mobile-property-price">
+            <strong>
+              ₹{Number(property.pricePerNight || 0).toLocaleString("en-IN")}
+            </strong>
+            <span>/ night</span>
+          </div>
+          <button
+            type="button"
+            className="mobile-check-availability-btn"
+            onClick={scrollToBookingPanel}
+          >
+            Check Availability
+          </button>
         </div>
-        <button
-          type="button"
-          className="mobile-check-availability-btn"
-          onClick={scrollToBookingPanel}
-        >
-          Check Availability
-        </button>
-      </div>
+      )}
     </main>
   );
 }

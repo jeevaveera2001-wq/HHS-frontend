@@ -2205,7 +2205,9 @@
   }
 
   .property-hero-media {
-    height: 290px;
+    height: 25vh;
+    min-height: 190px;
+    max-height: 240px;
     overflow: hidden;
     background: #0f172a;
   }
@@ -2221,7 +2223,9 @@
     display: none;
   }
 
-  .property-slide-arrow {
+  .property-slide-arrow,
+  .property-slide-counter,
+  .property-slide-dots {
     display: none;
   }
 
@@ -2257,9 +2261,7 @@
   }
 
   .property-hero-subrow p {
-    color: #475569;
-    font-size: 13px;
-    margin: 0;
+    display: none;
   }
 
   .property-hero-rating-badge {

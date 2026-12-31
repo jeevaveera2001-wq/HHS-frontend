@@ -25,14 +25,27 @@ export const getGoogleMapsUrl = (location) => {
 };
 
 /**
- * Builds an OpenStreetMap embed iframe URL based on owner's pin.
+ * Builds a Google Maps Satellite View embed iframe URL based on owner's pin.
  */
 export const getEmbedMapUrl = (location) => {
   const coords = location?.coordinates;
-  const lat = Number(coords?.lat ?? coords?.latitude) || 12.1226;
-  const lng = Number(coords?.lng ?? coords?.longitude) || 77.7770;
+  const lat = Number(coords?.lat ?? coords?.latitude);
+  const lng = Number(coords?.lng ?? coords?.longitude);
 
-  const delta = 0.008;
-  const bbox = `${lng - delta},${lat - delta},${lng + delta},${lat + delta}`;
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`;
+  if (Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)) {
+    return `https://maps.google.com/maps?q=${lat},${lng}&t=k&z=16&output=embed`;
+  }
+
+  const queryAddress = [
+    location?.address,
+    location?.city,
+    location?.district,
+    location?.state,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  return `https://maps.google.com/maps?q=${encodeURIComponent(
+    queryAddress || "Hogenakkal, Tamil Nadu"
+  )}&t=k&z=16&output=embed`;
 };
