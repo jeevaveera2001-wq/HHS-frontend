@@ -65,7 +65,7 @@ function CardImageDots({
 
       {isFeatured && <span className="hhs-card-featured-pill">★ Featured</span>}
 
-      {total > 1 && (
+      {total >= 1 && (
         <div className="hhs-card-dots" role="tablist" aria-label="Property photos">
           {imageList.map((_, idx) => (
             <button

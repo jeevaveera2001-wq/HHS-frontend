@@ -2230,9 +2230,49 @@
   }
 
   .property-slide-arrow,
-  .property-slide-counter,
-  .property-slide-dots {
+  .property-slide-counter {
     display: none;
+  }
+
+  .property-slide-dots {
+    display: flex;
+    bottom: 10px;
+  }
+
+  .property-details-container {
+    margin: 14px auto 0;
+    width: calc(100% - 24px);
+    padding-bottom: 84px;
+  }
+
+  .property-information {
+    gap: 12px;
+  }
+
+  .property-details-card,
+  .property-details-map-section {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .property-details-card h2,
+  .property-details-map-section h2,
+  .amenities-card-header h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .property-details-card p,
+  .property-details-card li,
+  .property-amenities span,
+  .amenities-category-group h3,
+  .details-map-address {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .details-map-frame-wrapper {
+    height: 220px;
   }
 
   .property-details-title {

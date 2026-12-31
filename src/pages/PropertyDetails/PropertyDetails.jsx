@@ -2023,18 +2023,20 @@ function PropertyDetails() {
             <div className="property-slide-counter">
               {safeSlideIndex + 1} / {totalSlides}
             </div>
-            <div className="property-slide-dots" role="tablist" aria-label="Property images">
-              {slideImages.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-label={`View image ${idx + 1}`}
-                  className={`property-slide-dot${idx === safeSlideIndex ? " is-active" : ""}`}
-                  onClick={() => setActiveSlide(idx)}
-                />
-              ))}
-            </div>
           </>
+        )}
+        {totalSlides >= 1 && (
+          <div className="property-slide-dots" role="tablist" aria-label="Property images">
+            {slideImages.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`View image ${idx + 1}`}
+                className={`property-slide-dot${idx === safeSlideIndex ? " is-active" : ""}`}
+                onClick={() => setActiveSlide(idx)}
+              />
+            ))}
+          </div>
         )}
 
           <div className="property-details-overlay" />
