@@ -1901,10 +1901,13 @@ function PropertyDetails() {
 
       <section
         className="property-details-hero"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
       >
-        <div className="property-hero-top-controls">
+        <div
+          className="property-hero-media"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div className="property-hero-top-controls">
           <button
             type="button"
             className="property-details-back"
@@ -2030,7 +2033,8 @@ function PropertyDetails() {
           </>
         )}
 
-        <div className="property-details-overlay" />
+          <div className="property-details-overlay" />
+        </div>
 
         <div className="property-details-title">
           <div className="property-details-badges">
