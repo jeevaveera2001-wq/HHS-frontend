@@ -456,7 +456,8 @@
   }
 
   .navbar-staff-admin .logo,
-  .navbar-staff-admin .nav-actions {
+  .navbar-staff-admin .nav-actions,
+  .navbar.navbar-property-page {
     display: none;
   }
 

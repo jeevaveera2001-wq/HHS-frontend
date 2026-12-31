@@ -1815,6 +1815,35 @@ function PropertyDetails() {
     ? groupedAmenities
     : groupedAmenities.slice(0, 2);
 
+  const handleBackNavigation = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/explore");
+    }
+  };
+
+  const handleShareProperty = async () => {
+    const shareUrl = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: property?.title || "Hogenakkal Home Stays",
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // User cancelled or share unsupported
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast.success("Property link copied!");
+    } catch {
+      toast.info("Copy this link from your browser address bar.");
+    }
+  };
+
   const scrollToBookingPanel = () => {
     const el = document.getElementById("booking-panel");
     if (el) {
@@ -1833,59 +1862,85 @@ function PropertyDetails() {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <Link
-          className="property-details-back"
-          to="/explore"
-        >
-          ← Back to Explore
-        </Link>
-
-        {(
-          !user ||
-          [
-            "customer",
-            "owner",
-          ].includes(
-            user.role
-          )
-        ) && (
+        <div className="property-hero-top-controls">
           <button
             type="button"
-            className={`property-save-button ${
-              isSaved
-                ? "saved"
-                : ""
-            }`}
-            onClick={
-              handleToggleSavedProperty
-            }
-            disabled={
-              savedPropertyLoading
-            }
-            aria-pressed={
-              isSaved
-            }
-            aria-label={
-              isSaved
-                ? "Remove property from saved properties"
-                : "Save property"
-            }
+            className="property-details-back"
+            onClick={handleBackNavigation}
+            aria-label="Go back"
           >
-            <span
-              aria-hidden="true"
-            >
-              {isSaved
-                ? "♥"
-                : "♡"}
-            </span>
-
-            {savedPropertyLoading
-              ? "Updating..."
-              : isSaved
-                ? "Saved"
-                : "Save property"}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span className="property-back-label">Back</span>
           </button>
-        )}
+
+          <div className="property-hero-right-controls">
+            <button
+              type="button"
+              className="property-share-button"
+              onClick={handleShareProperty}
+              aria-label="Share property"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </button>
+
+            {(
+              !user ||
+              [
+                "customer",
+                "owner",
+              ].includes(
+                user.role
+              )
+            ) && (
+              <button
+                type="button"
+                className={`property-save-button ${
+                  isSaved
+                    ? "saved"
+                    : ""
+                }`}
+                onClick={
+                  handleToggleSavedProperty
+                }
+                disabled={
+                  savedPropertyLoading
+                }
+                aria-pressed={
+                  isSaved
+                }
+                aria-label={
+                  isSaved
+                    ? "Remove property from saved properties"
+                    : "Save property"
+                }
+              >
+                <span
+                  aria-hidden="true"
+                >
+                  {isSaved
+                    ? "♥"
+                    : "♡"}
+                </span>
+
+                <span className="property-save-label">
+                  {savedPropertyLoading
+                    ? "Updating..."
+                    : isSaved
+                      ? "Saved"
+                      : "Save"}
+                </span>
+              </button>
+            )}
+          </div>
+        </div>
 
         {totalSlides > 0 ? (
           <img

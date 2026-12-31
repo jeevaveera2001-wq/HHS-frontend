@@ -158,9 +158,15 @@ function Navbar({ mobileOnly = false }) {
     });
   };
 
+  const isPropertyPage = location.pathname.startsWith("/property/");
+
   return (
     <>
-      <nav className={`navbar${mobileOnly ? " navbar-mobile-only" : ""}${isStaffOrAdmin ? " navbar-staff-admin" : ""}`}>
+      <nav
+        className={`navbar${mobileOnly ? " navbar-mobile-only" : ""}${
+          isStaffOrAdmin ? " navbar-staff-admin" : ""
+        }${isPropertyPage ? " navbar-property-page" : ""}`}
+      >
       <BrandLogo
         to="/"
         variant="navbar"

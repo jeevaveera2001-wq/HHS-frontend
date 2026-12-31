@@ -1847,8 +1847,8 @@
 
 .property-slide-counter {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  bottom: 14px;
+  right: 14px;
   z-index: 6;
   padding: 5px 11px;
   border-radius: 999px;
@@ -1856,6 +1856,72 @@
   color: #ffffff;
   font-size: 12px;
   font-weight: 800;
+}
+
+.property-hero-top-controls {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.property-hero-top-controls button {
+  pointer-events: auto;
+}
+
+.property-hero-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.property-hero-top-controls .property-details-back,
+.property-hero-top-controls .property-save-button,
+.property-share-button {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.property-share-button {
+  width: 40px;
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .property-hero-top-controls .property-details-back {
+    width: 40px;
+    padding: 0;
+  }
+
+  .property-back-label,
+  .property-save-label {
+    display: none;
+  }
+
+  .property-hero-top-controls .property-save-button {
+    width: 40px;
+    padding: 0;
+    font-size: 17px;
+  }
 }
 
 .property-slide-dots {
