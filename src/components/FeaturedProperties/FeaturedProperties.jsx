@@ -23,6 +23,7 @@ import {
 } from "../../services/propertyService";
 
 import usePropertyRealtime from "../../hooks/usePropertyRealtime";
+import CardImageDots from "../CardImageDots/CardImageDots";
 
 /* =====================================
    Get property cover image
@@ -458,39 +459,13 @@ function FeaturedProperties() {
                     to={`/property/${property._id}`}
                     aria-label={`View ${property.title}`}
                   >
-                    {coverImage ? (
-                      <img
-                        src={coverImage}
-                        alt={
-                          property.title
-                        }
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <div className="featured-image-placeholder">
-                        <strong>
-                          HHS
-                        </strong>
-
-                        <span>
-                          Property image
-                          coming soon
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="featured-image-overlay" />
-
-                    <span className="featured-property-type">
-                      {property
-                        .propertyType ||
-                        "Stay"}
-                    </span>
-
-                    <span className="featured-badge">
-                      Featured
-                    </span>
+                    <CardImageDots
+                      images={property.images}
+                      fallbackImage={coverImage}
+                      alt={property.title}
+                      propertyType={property.propertyType || "Stay"}
+                      isFeatured={true}
+                    />
                   </Link>
 
                   <div className="featured-card-content">

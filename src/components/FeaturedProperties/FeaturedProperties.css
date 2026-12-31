@@ -451,8 +451,15 @@ background:#0284c7;
   }
 
   .featured-view-button {
-    width: auto;
-    padding: 5px 8px;
-    font-size: 10px;
+    display: none;
+  }
+
+  .featured-card-image {
+    height: 132px;
+  }
+
+  .featured-price span {
+    display: inline;
+    font-size: 11px;
   }
 }

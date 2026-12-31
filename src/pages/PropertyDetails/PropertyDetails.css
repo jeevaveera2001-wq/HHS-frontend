@@ -2092,3 +2092,100 @@
   font-weight: 800;
   font-size: 13px;
 }
+
+
+.mobile-checkout-topbar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .property-summary {
+    display: none;
+  }
+
+  .property-information {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-order-amenities {
+    order: 1;
+  }
+
+  .mobile-order-room-types {
+    order: 2;
+  }
+
+  .mobile-order-about {
+    order: 3;
+  }
+
+  .mobile-order-rules {
+    order: 4;
+  }
+
+  .mobile-order-gallery {
+    display: none;
+  }
+
+  .mobile-order-map {
+    order: 6;
+  }
+
+  .mobile-order-reviews {
+    order: 7;
+  }
+
+  .booking-card:not(.is-mobile-fullscreen) {
+    display: none;
+  }
+
+  .booking-card.is-mobile-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    width: 100%;
+    height: 100dvh;
+    max-width: 100%;
+    border-radius: 0;
+    margin: 0;
+    padding: 0 16px 28px;
+    background: #f8fafc;
+    overflow-y: auto;
+    box-shadow: none;
+  }
+
+  .mobile-checkout-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 -16px 16px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .mobile-checkout-back-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mobile-checkout-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

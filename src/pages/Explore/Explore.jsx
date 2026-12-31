@@ -6,6 +6,7 @@ import {
   getPropertyApiErrorMessage,
 } from "../../services/propertyService";
 import usePropertyRealtime from "../../hooks/usePropertyRealtime";
+import CardImageDots from "../../components/CardImageDots/CardImageDots";
 import "./Explore.css";
 
 const PROPERTY_TYPES = [
@@ -329,25 +330,13 @@ function Explore() {
                       to={propertyPath}
                       aria-label={`View ${property.title}`}
                     >
-                      {coverImage ? (
-                        <img
-                          src={coverImage}
-                          alt={property.title}
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="property-image-placeholder">
-                          <span>HHS</span>
-                        </div>
-                      )}
-
-                      {property.isFeatured && (
-                        <span className="featured-label">★ Featured</span>
-                      )}
-
-                      <span className="property-type-label">
-                        {property.propertyType}
-                      </span>
+                      <CardImageDots
+                        images={property.images}
+                        fallbackImage={coverImage}
+                        alt={property.title}
+                        propertyType={property.propertyType}
+                        isFeatured={Boolean(property.isFeatured)}
+                      />
                     </Link>
 
                     <div className="property-card-body">

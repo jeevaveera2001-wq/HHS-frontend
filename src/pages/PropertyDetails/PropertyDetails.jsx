@@ -307,6 +307,8 @@ function PropertyDetails() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [touchStartX, setTouchStartX] = useState(null);
   const [amenitiesExpanded, setAmenitiesExpanded] = useState(false);
+  const [mobileCheckoutOpen, setMobileCheckoutOpen] = useState(false);
+  const [checkoutSwipeStartX, setCheckoutSwipeStartX] = useState(null);
 
   const [
     checkingAvailability,
@@ -1325,19 +1327,30 @@ function PropertyDetails() {
         return;
       }
 
+      const hasExtraBed = Array.isArray(property.amenities)
+        ? property.amenities.some((item) =>
+            /extra\s*(bed|mattress)/i.test(String(item || ""))
+          )
+        : false;
+      const roomTypeMax =
+        Array.isArray(property.roomTypes) && property.roomTypes.length > 0
+          ? Math.max(...property.roomTypes.map((rt) => Number(rt.maxGuests) || 4))
+          : 4;
+      const perRoomLimit = Math.min(
+        Number(property.maxGuests) || 4,
+        hasExtraBed ? Math.max(5, roomTypeMax) : Math.max(4, roomTypeMax)
+      );
+
       if (
-        !Number.isInteger(
-          requestedGuests
-        ) ||
+        !Number.isInteger(requestedGuests) ||
         requestedGuests < 1 ||
-        requestedGuests >
-          Number(
-            property.maxGuests
-          ) *
-            requestedRooms
+        requestedGuests > perRoomLimit * requestedRooms
       ) {
+        const neededRooms = Math.ceil(requestedGuests / perRoomLimit);
         toast.error(
-          "The guest count exceeds this property's capacity."
+          hasExtraBed
+            ? `Max ${perRoomLimit} guests per room (with extra bed). Please select at least ${neededRooms} rooms.`
+            : `Max ${perRoomLimit} guests per room (extra bed unavailable). Please increase rooms to at least ${neededRooms}.`
         );
 
         return;
@@ -1845,11 +1858,40 @@ function PropertyDetails() {
   };
 
   const scrollToBookingPanel = () => {
+    if (window.innerWidth <= 760) {
+      setMobileCheckoutOpen(true);
+      return;
+    }
     const el = document.getElementById("booking-panel");
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  const handleCheckoutTouchStart = (e) => {
+    setCheckoutSwipeStartX(e.touches?.[0]?.clientX ?? null);
+  };
+
+  const handleCheckoutTouchEnd = (e) => {
+    if (checkoutSwipeStartX === null) return;
+    const endX = e.changedTouches?.[0]?.clientX ?? checkoutSwipeStartX;
+    if (Math.abs(endX - checkoutSwipeStartX) > 70) {
+      setMobileCheckoutOpen(false);
+    }
+    setCheckoutSwipeStartX(null);
+  };
+
+  const hasExtraBedOption = Array.isArray(property.amenities)
+    ? property.amenities.some((item) =>
+        /extra\s*(bed|mattress)/i.test(String(item || ""))
+      )
+    : false;
+  const maxGuestsPerRoomAllowed = hasExtraBedOption ? 5 : 4;
+  const effectiveMaxGuestsTotal =
+    Math.min(Number(property.maxGuests) || 4, maxGuestsPerRoomAllowed) *
+    Number(formData.numberOfRooms || 1);
+  const guestsExceedRoomRule =
+    Number(formData.numberOfGuests || 1) > effectiveMaxGuestsTotal;
 
   return (
     <main className="property-details-page">
@@ -2112,7 +2154,7 @@ function PropertyDetails() {
             )}
           </div>
 
-          <article className="property-details-card">
+          <article className="property-details-card mobile-order-about">
             <h2>
               About this property
             </h2>
@@ -2125,7 +2167,7 @@ function PropertyDetails() {
           </article>
 
           {Array.isArray(property.roomTypes) && property.roomTypes.length > 0 && (
-            <article className="property-details-card">
+            <article className="property-details-card mobile-order-room-types">
               <h2>Room Types Available</h2>
               <div className="property-room-types-grid">
                 {property.roomTypes.map((rt, idx) => (
@@ -2143,7 +2185,7 @@ function PropertyDetails() {
             </article>
           )}
 
-          <article className="property-details-card">
+          <article className="property-details-card mobile-order-amenities">
             <div className="amenities-card-header">
               <h2>Amenities</h2>
               {groupedAmenities.length > 2 && (
@@ -2178,7 +2220,7 @@ function PropertyDetails() {
             )}
           </article>
 
-          <article className="property-details-card">
+          <article className="property-details-card mobile-order-rules">
             <h2>
               Property rules
             </h2>
@@ -2231,7 +2273,7 @@ function PropertyDetails() {
 
           {property.images
             ?.length > 1 && (
-            <article className="property-details-card">
+            <article className="property-details-card mobile-order-gallery">
               <h2>
                 Property gallery
               </h2>
@@ -2265,7 +2307,7 @@ function PropertyDetails() {
           {/* ====================================================
               Location & Exact Map Pin Section
           ==================================================== */}
-          <section className="property-details-map-section">
+          <section className="property-details-map-section mobile-order-map">
             <div className="details-map-header">
               <div>
                 <h2>Explore the area</h2>
@@ -2318,7 +2360,7 @@ function PropertyDetails() {
               Verified guest reviews
           ================================= */}
 
-          <article className="property-details-card property-reviews-card">
+          <article className="property-details-card property-reviews-card mobile-order-reviews">
             <div className="property-reviews-header">
               <div>
                 <span className="property-reviews-eyebrow">
@@ -2842,7 +2884,27 @@ function PropertyDetails() {
             Booking and payment card
         ================================= */}
 
-        <aside className="booking-card" id="booking-panel">
+        <aside
+          className={`booking-card${mobileCheckoutOpen ? " is-mobile-fullscreen" : ""}`}
+          id="booking-panel"
+          onTouchStart={mobileCheckoutOpen ? handleCheckoutTouchStart : undefined}
+          onTouchEnd={mobileCheckoutOpen ? handleCheckoutTouchEnd : undefined}
+        >
+          {mobileCheckoutOpen && (
+            <div className="mobile-checkout-topbar">
+              <button
+                type="button"
+                className="mobile-checkout-back-btn"
+                onClick={() => setMobileCheckoutOpen(false)}
+                aria-label="Back to property"
+              >
+                ← Back
+              </button>
+              <span className="mobile-checkout-title">
+                {property.title}
+              </span>
+            </div>
+          )}
           <div className="booking-price">
             <div>
               {Number(
@@ -3130,7 +3192,7 @@ function PropertyDetails() {
 
                 <div className="booking-field">
                   <label htmlFor="numberOfGuests">
-                    Guests
+                    Guests (Max {maxGuestsPerRoomAllowed}/room)
                   </label>
 
                   <input
@@ -3138,15 +3200,7 @@ function PropertyDetails() {
                     name="numberOfGuests"
                     type="number"
                     min="1"
-                    max={
-                      Number(
-                        property.maxGuests
-                      ) *
-                      Number(
-                        formData
-                          .numberOfRooms
-                      )
-                    }
+                    max={effectiveMaxGuestsTotal}
                     value={
                       formData
                         .numberOfGuests
@@ -3156,6 +3210,12 @@ function PropertyDetails() {
                     }
                     required
                   />
+                  {guestsExceedRoomRule && (
+                    <small style={{ color: "#dc2626", fontWeight: 700, marginTop: "4px", display: "block" }}>
+                      Max {maxGuestsPerRoomAllowed} guests per room{hasExtraBedOption ? " (with extra bed)" : " (no extra bed)"}. Increase rooms to{" "}
+                      {Math.ceil(Number(formData.numberOfGuests || 1) / maxGuestsPerRoomAllowed)}.
+                    </small>
+                  )}
                 </div>
               </div>
 
