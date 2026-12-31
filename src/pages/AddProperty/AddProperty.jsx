@@ -136,6 +136,7 @@ const initialForm = {
 
 function AddProperty() {
   const [form, setForm] = useState(initialForm);
+  const [roomTypes, setRoomTypes] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
@@ -245,6 +246,20 @@ function AddProperty() {
 
       formData.append("amenities", JSON.stringify(splitValues(form.amenities)));
       formData.append("rules", JSON.stringify(splitValues(form.rules)));
+      const cleanedRoomTypes = roomTypes
+        .filter((rt) => rt.name.trim())
+        .map((rt) => ({
+          name: rt.name.trim(),
+          roomCount: Number(rt.roomCount) || 1,
+          maxGuests: Number(rt.maxGuests) || 2,
+          pricePerNight:
+            rt.pricePerNight !== "" && rt.pricePerNight !== null
+              ? Number(rt.pricePerNight)
+              : null,
+        }));
+      if (cleanedRoomTypes.length > 0) {
+        formData.append("roomTypes", JSON.stringify(cleanedRoomTypes));
+      }
 
       formData.append("checkInTime", form.checkInTime);
       formData.append("checkOutTime", form.checkOutTime);
@@ -547,6 +562,119 @@ function AddProperty() {
                   required
                 />
               </div>
+            </div>
+
+            <div className="room-types-optional-box">
+              <div className="room-types-optional-header">
+                <div>
+                  <strong>Room Types in This Property (Optional)</strong>
+                  <small>
+                    Have multiple room categories (2 Bedroom, 3 Bedroom, 4 Bedroom, 5 Bedroom, Family Room)? Add them here.
+                  </small>
+                </div>
+                <button
+                  type="button"
+                  className="room-type-add-btn"
+                  onClick={() =>
+                    setRoomTypes((prev) => [
+                      ...prev,
+                      { name: "", roomCount: 1, maxGuests: 2, pricePerNight: "" },
+                    ])
+                  }
+                >
+                  + Add Room Type
+                </button>
+              </div>
+
+              <div className="room-type-presets">
+                {["2 Bedroom", "3 Bedroom", "4 Bedroom", "5 Bedroom", "Family Room"].map(
+                  (preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      className="room-type-preset-chip"
+                      onClick={() =>
+                        setRoomTypes((prev) =>
+                          prev.some((r) => r.name.toLowerCase() === preset.toLowerCase())
+                            ? prev
+                            : [...prev, { name: preset, roomCount: 1, maxGuests: 4, pricePerNight: "" }]
+                        )
+                      }
+                    >
+                      + {preset}
+                    </button>
+                  )
+                )}
+              </div>
+
+              {roomTypes.length > 0 && (
+                <div className="room-types-rows">
+                  {roomTypes.map((rt, idx) => (
+                    <div className="room-type-row" key={idx}>
+                      <input
+                        type="text"
+                        placeholder="Room Type (e.g. 2 Bedroom)"
+                        value={rt.name}
+                        onChange={(e) =>
+                          setRoomTypes((prev) =>
+                            prev.map((item, i) =>
+                              i === idx ? { ...item, name: e.target.value } : item
+                            )
+                          )
+                        }
+                      />
+                      <input
+                        type="number"
+                        min="1"
+                        placeholder="Rooms"
+                        value={rt.roomCount}
+                        onChange={(e) =>
+                          setRoomTypes((prev) =>
+                            prev.map((item, i) =>
+                              i === idx ? { ...item, roomCount: e.target.value } : item
+                            )
+                          )
+                        }
+                      />
+                      <input
+                        type="number"
+                        min="1"
+                        placeholder="Guests"
+                        value={rt.maxGuests}
+                        onChange={(e) =>
+                          setRoomTypes((prev) =>
+                            prev.map((item, i) =>
+                              i === idx ? { ...item, maxGuests: e.target.value } : item
+                            )
+                          )
+                        }
+                      />
+                      <input
+                        type="number"
+                        min="0"
+                        placeholder="₹ / night (opt)"
+                        value={rt.pricePerNight}
+                        onChange={(e) =>
+                          setRoomTypes((prev) =>
+                            prev.map((item, i) =>
+                              i === idx ? { ...item, pricePerNight: e.target.value } : item
+                            )
+                          )
+                        }
+                      />
+                      <button
+                        type="button"
+                        className="room-type-remove-btn"
+                        onClick={() =>
+                          setRoomTypes((prev) => prev.filter((_, i) => i !== idx))
+                        }
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </section>
 

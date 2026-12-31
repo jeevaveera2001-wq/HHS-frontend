@@ -2124,6 +2124,25 @@ function PropertyDetails() {
             </p>
           </article>
 
+          {Array.isArray(property.roomTypes) && property.roomTypes.length > 0 && (
+            <article className="property-details-card">
+              <h2>Room Types Available</h2>
+              <div className="property-room-types-grid">
+                {property.roomTypes.map((rt, idx) => (
+                  <div className="property-room-type-card" key={rt._id || idx}>
+                    <strong>{rt.name}</strong>
+                    <span>
+                      {rt.roomCount} {rt.roomCount === 1 ? "room" : "rooms"} · Up to {rt.maxGuests} guests
+                    </span>
+                    {rt.pricePerNight !== null && rt.pricePerNight !== undefined && (
+                      <small>₹{Number(rt.pricePerNight).toLocaleString("en-IN")} / night</small>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </article>
+          )}
+
           <article className="property-details-card">
             <div className="amenities-card-header">
               <h2>Amenities</h2>
