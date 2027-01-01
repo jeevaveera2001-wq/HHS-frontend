@@ -41,7 +41,11 @@ import {
 
 import RazorpayPaymentButton from "../../components/RazorpayPaymentButton/RazorpayPaymentButton";
 import ServerDownError from "../../components/ServerDownError/ServerDownError";
-import { getGoogleMapsUrl, getEmbedMapUrl } from "../../utils/mapUtils";
+import {
+  getGoogleMapsUrl,
+  getGoogleMapsDirectionsUrl,
+  getEmbedMapUrl,
+} from "../../utils/mapUtils";
 import "./PropertyDetails.css";
 
 const AMENITY_CATEGORY_RULES = [
@@ -2329,7 +2333,7 @@ function PropertyDetails() {
               </div>
 
               <a
-                href={getGoogleMapsUrl(property.location)}
+                href={getGoogleMapsUrl(property.location, property.title)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="google-maps-redirect-btn"
@@ -2355,7 +2359,7 @@ function PropertyDetails() {
                   <span>Click below for live turn-by-turn navigation</span>
                 </div>
                 <a
-                  href={getGoogleMapsUrl(property.location)}
+                  href={getGoogleMapsDirectionsUrl(property.location, property.title)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="overlay-directions-btn"
