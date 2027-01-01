@@ -103,7 +103,7 @@
 .property-details-back {
   position: absolute;
   z-index: 5;
-  top: 105px;
+  top: 28px;
   left: max(
     24px,
     calc((100% - 1250px) / 2)
@@ -140,7 +140,7 @@
   padding: 0 16px;
   position: absolute;
   z-index: 5;
-  top: 105px;
+  top: 28px;
   right: max(
     24px,
     calc((100% - 1250px) / 2)
