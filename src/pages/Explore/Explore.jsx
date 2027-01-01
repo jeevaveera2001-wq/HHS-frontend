@@ -214,7 +214,7 @@ function Explore() {
               type="search"
               value={filters.search}
               onChange={handleChange}
-              placeholder="Search by property name"
+              placeholder="Property Name"
             />
           </div>
 
@@ -223,10 +223,11 @@ function Explore() {
             <select
               id="propertyType"
               name="propertyType"
+              aria-label="Property type"
               value={filters.propertyType}
               onChange={handleChange}
             >
-              <option value="">All types</option>
+              <option value="">Property Type: All</option>
               {PROPERTY_TYPES.map((propertyType) => (
                 <option key={propertyType} value={propertyType}>
                   {propertyType}
@@ -240,10 +241,11 @@ function Explore() {
             <select
               id="priceRange"
               name="priceRange"
+              aria-label="Price range"
               value={filters.priceRange}
               onChange={handleChange}
             >
-              <option value="">Any price</option>
+              <option value="">Price Range: Any</option>
               <option value="priceLowToHigh">Low to High</option>
               <option value="priceHighToLow">High to Low</option>
             </select>
@@ -254,10 +256,11 @@ function Explore() {
             <select
               id="sort"
               name="sort"
+              aria-label="Sort by"
               value={filters.sort}
               onChange={handleChange}
             >
-              <option value="nearby">Nearest to Hogenakkal</option>
+              <option value="nearby">Sort: Nearest to Hogenakkal</option>
               <option value="newest">Newest</option>
               <option value="topRated">Top rated</option>
               <option value="luxeriest">Luxeriest</option>
