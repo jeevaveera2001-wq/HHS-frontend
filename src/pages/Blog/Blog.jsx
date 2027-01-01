@@ -48,8 +48,7 @@ function Blog() {
   }, []);
 
   const allPosts = useMemo(() => {
-    const sourcePosts =
-      loadedFromApi && livePosts.length > 0 ? livePosts : BLOG_POSTS;
+    const sourcePosts = loadedFromApi ? livePosts : BLOG_POSTS;
     const seenIds = new Set();
     const seenTitles = new Set();
     const seenSnippets = new Set();
