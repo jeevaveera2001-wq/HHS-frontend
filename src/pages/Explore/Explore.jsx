@@ -24,7 +24,13 @@ const VALID_OFFERS = [
   "couple-retreat",
 ];
 
-const PAGE_SIZE = 10;
+const MOBILE_PAGE_SIZE = 10;
+const DESKTOP_PAGE_SIZE = 16;
+
+const getExplorePageSize = () =>
+  typeof window !== "undefined" && window.innerWidth <= 768
+    ? MOBILE_PAGE_SIZE
+    : DESKTOP_PAGE_SIZE;
 
 const getCoverImage = (property) => {
   if (!Array.isArray(property?.images) || property.images.length === 0) {
@@ -81,8 +87,23 @@ function Explore() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(getExplorePageSize);
   const [totalPages, setTotalPages] = useState(1);
   const [totalProperties, setTotalProperties] = useState(0);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const nextPageSize = getExplorePageSize();
+      setPageSize((prev) => {
+        if (prev !== nextPageSize) {
+          setCurrentPage(1);
+        }
+        return nextPageSize;
+      });
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const getPropertyPath = (propertyId) => {
     const query = offerCode ? `?offer=${encodeURIComponent(offerCode)}` : "";
@@ -100,7 +121,7 @@ function Explore() {
         const data = await getProperties({
           ...appliedFilters,
           page: currentPage,
-          limit: PAGE_SIZE,
+          limit: pageSize,
         });
 
         const responsePagination = data?.pagination || {};
@@ -133,7 +154,7 @@ function Explore() {
         }
       }
     },
-    [appliedFilters, currentPage]
+    [appliedFilters, currentPage, pageSize]
   );
 
   const handleRealtimePropertyChange = useCallback(() => {
