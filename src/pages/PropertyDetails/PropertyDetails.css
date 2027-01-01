@@ -1553,7 +1553,7 @@
   }
 
   .property-details-title h1 {
-    letter-spacing: -1.5px;
+    letter-spacing: -0.02em;
   }
 
   .property-summary {
@@ -2277,13 +2277,27 @@
 
   .property-details-title {
     position: static;
+    left: auto;
+    bottom: auto;
     transform: none;
+    box-sizing: border-box;
     width: 100%;
     max-width: 100%;
-    padding: 16px 18px 18px;
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
     background: #ffffff;
     color: #0f172a;
     border-bottom: 1px solid #e2e8f0;
+  }
+
+  .property-details-badges {
+    width: 100%;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
   }
 
   .property-details-badges span {
@@ -2299,11 +2313,17 @@
   }
 
   .property-details-title h1 {
+    width: 100%;
+    max-width: 100%;
     color: #0f172a;
     font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     line-height: 1.25;
+    text-align: left;
     text-shadow: none;
     margin: 8px 0 6px;
+    overflow-wrap: break-word;
   }
 
   .property-hero-subrow p {
