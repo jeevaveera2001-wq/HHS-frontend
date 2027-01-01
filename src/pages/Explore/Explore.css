@@ -419,21 +419,41 @@
 ===================================== */
 .property-pagination {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
   margin-top: 40px;
+}
+
+.property-pagination-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
 }
 
 .property-pagination button {
   background: white;
   border: 1px solid #e2e8f0;
-  padding: 10px 20px;
+  padding: 10px 16px;
   border-radius: 10px;
   font-weight: 600;
   color: #0f172a;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.property-pagination .property-page-number {
+  min-width: 40px;
+  padding: 10px 12px;
+}
+
+.property-pagination .property-page-number.is-active {
+  background: #0e7490;
+  border-color: #0e7490;
+  color: #ffffff;
 }
 
 .property-pagination button:disabled {

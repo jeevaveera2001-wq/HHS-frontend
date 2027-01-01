@@ -24,7 +24,7 @@ const VALID_OFFERS = [
   "couple-retreat",
 ];
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 10;
 
 const getCoverImage = (property) => {
   if (!Array.isArray(property?.images) || property.images.length === 0) {
@@ -69,7 +69,7 @@ function Explore() {
     search: searchParams.get("search") || "",
     propertyType: normalizedPropertyType,
     priceRange: searchParams.get("priceRange") || "", 
-    sort: searchParams.get("sort") || "newest",
+    sort: searchParams.get("sort") || "nearby",
     guests: searchParams.get("guests") || "",     // Hidden filter from SearchBar
     checkIn: searchParams.get("checkIn") || "",   // Hidden filter from SearchBar
     checkOut: searchParams.get("checkOut") || "", // Hidden filter from SearchBar
@@ -168,7 +168,7 @@ function Explore() {
       search: "",
       propertyType: "",
       priceRange: "",
-      sort: "newest",
+      sort: "nearby",
       guests: "",
       checkIn: "",
       checkOut: ""
@@ -257,6 +257,7 @@ function Explore() {
               value={filters.sort}
               onChange={handleChange}
             >
+              <option value="nearby">Nearest to Hogenakkal</option>
               <option value="newest">Newest</option>
               <option value="topRated">Top rated</option>
               <option value="luxeriest">Luxeriest</option>
@@ -371,9 +372,25 @@ function Explore() {
                   Previous
                 </button>
 
-                <span>
-                  Page {currentPage} of {totalPages}
-                </span>
+                <div className="property-pagination-numbers">
+                  {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                    (pageNumber) => (
+                      <button
+                        key={pageNumber}
+                        type="button"
+                        className={`property-page-number${
+                          pageNumber === currentPage ? " is-active" : ""
+                        }`}
+                        aria-current={
+                          pageNumber === currentPage ? "page" : undefined
+                        }
+                        onClick={() => changePage(pageNumber)}
+                      >
+                        {pageNumber}
+                      </button>
+                    )
+                  )}
+                </div>
 
                 <button
                   type="button"
